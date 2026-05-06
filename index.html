@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме - Разработчик</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Дмитрий</h1>
+                <p class="title">Full Stack Разработчик</p>
+                <div class="contact-info">
+                    <a href="https://github.com/BoSinn-Dev" target="_blank" class="contact-link">🔗 github.com/BoSinn-Dev</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Основное содержание -->
+        <main class="main-content">
+            <!-- О себе -->
+            <section class="section">
+                <h2>О себе</h2>
+                <p>Начинающий разработчик с опытом более одного года в области создания Telegram-ботов (как с использованием нейросетей, так и без них), Discord-ботов и веб-сайтов. Обладаю глубокими знаниями в архитектуре операционных систем и смежных технологиях. Специализируюсь на разработке автоматизированных решений, которые облегчают повседневные задачи. Постоянно совершенствую навыки и изучаю новые технологии в области программирования, разработки ботов и веб-приложений.</p>
+            </section>
+
+            <!-- Навыки -->
+            <section class="section">
+                <h2>Навыки</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li>HTML5, CSS3</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Backend</h3>
+                        <ul>
+                            <li class="skill-with-submenu">
+                                <span class="skill-name">Python</span>
+                                <div class="submenu">
+                                    <div class="submenu-section">
+                                        <h4>Libraries</h4>
+                                        <ul>
+                                            <li>telebot</li>
+                                            <li>discord.py</li>
+                                            <li>disnake</li>
+                                            <li>aiogram</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Инструменты</h3>
+                        <ul>
+                            <li>Git, GitHub</li>
+                            <li>VS Code</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Образование -->
+            <section class="section">
+                <h2>Образование</h2>
+                <div class="education-item">
+                    <h3>Муниципальное общеобразовательное учреждение</h3>
+                    <h3>средняя общеобразовательная школа Кыштым № 13</h3>
+                    <h3>Имени Ю.А. Гагарина</h3>
+                </div>
+            </section>
+
+            <!-- Проекты -->
+            <section class="section">
+                <h2>Проекты</h2>
+                
+                <div class="project-category">
+                    <h3 class="category-title">Telegram</h3>
+                    <div class="project-item" onclick="openGallery('agera')">
+                        <h4>Agera Console <span class="clickable-badge">Кликабельно</span></h4>
+                        <p>Многофункциональный Telegram-бот, разработанный для управления и автоматизации работы персонала крупного проекта. Включает расширенный функционал для контроля и координации команды.</p>
+                    </div>
+
+                    <div class="project-item">
+                        <h4>8В класс Bot</h4>
+                        <p>Интеллектуальный Telegram-бот, созданный для поддержки учебного процесса учеников 8 класса. Оснащён встроенной нейросетью, которая обеспечивает интерактивное обучение и оказывает помощь при выполнении учебных заданий.</p>
+                    </div>
+                </div>
+
+                <div class="project-category">
+                    <h3 class="category-title">Discord</h3>
+                    <div class="project-item" onclick="openGallery('soulblade_economy')">
+                        <h4>SoulBlade | Economy <span class="clickable-badge">Кликабельно</span></h4>
+                        <p>Специализированный Discord-бот, разработанный для управления экономической системой гильдии SoulBlade. Обеспечивает контроль и координацию всех развлекательных операций в рамках крупного проекта.</p>
+                    </div>
+
+                    <div class="project-item" onclick="openGallery('soulblade_owner')">
+                        <h4>SoulBlade Owner <span class="clickable-badge">Кликабельно</span></h4>
+                        <p>Административный Discord-бот для управления правами доступа и полномочиями должностей в гильдии SoulBlade. Обеспечивает централизованное управление ролями и разрешениями участников проекта.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Модальное окно галереи -->
+        <div id="galleryModal" class="gallery-modal">
+            <div class="gallery-container">
+                <div class="gallery-header">
+                    <button class="gallery-close" onclick="closeGallery()">✕</button>
+                </div>
+                <div class="gallery-content">
+                    <button class="gallery-arrow gallery-prev" onclick="prevSlide()">❮</button>
+                    <img id="galleryImage" src="" alt="Screenshot" class="gallery-image">
+                    <button class="gallery-arrow gallery-next" onclick="nextSlide()">❯</button>
+                </div>
+                <div class="gallery-counter">
+                    <span id="slideCounter">1/1</span>
+                </div>
+                <div class="gallery-dots" id="galleryDots"></div>
+            </div>
+        </div>
+
+        <!-- Подвал -->
+        <footer class="footer">
+            <p>&copy; 2026 Все права защищены. | <a href="https://github.com/BoSinn-Dev" target="_blank" class="footer-link">GitHub</a></p>
+        </footer>
+    </div>
+</body>
+</html>
