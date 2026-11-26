@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows SS Guide — APvPClub · 1 LVL и 2 LVL</title>
+<meta name="description" content="Полный гайд по проверкам ScreenShare на APvPClub: правила, вопросы, процесс проверки Windows, программы и список запрещённых модификаций.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Cpath d='M18 40c0-12 28-12 28 0' stroke='%23ff9f45' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='24' r='5' fill='%23ff4d4f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <span class="topbar__brand">SS Guide · <b>APvPClub</b></span>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sidebar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    Разделы
+  </button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#top">
+      <span class="brand__mark">SS</span>
+      <span class="brand__txt">
+        <span class="brand__title">Windows SS Guide</span>
+        <span class="brand__sub">APvPClub · 1 &amp; 2 LVL</span>
+      </span>
+    </a>
+
+    <div class="parts" role="tablist" aria-label="Части гайда">
+      <button class="parts__btn is-active" data-part="1" type="button" role="tab">Часть 1</button>
+      <button class="parts__btn" data-part="2" type="button" role="tab">Часть 2</button>
+    </div>
+
+    <nav class="nav" aria-label="Содержание">
+      <div class="nav__group is-active" data-part="1">
+        <div class="nav__label">Часть 1 · 1 LVL</div>
+        <ul class="nav__list"><li><a class="nav__link" href="#intro" data-target="intro"><span class="nav__num">01</span><span>Вступление</span></a></li><li><a class="nav__link" href="#faq" data-target="faq"><span class="nav__num">02</span><span>Вопросы по проверкам</span></a></li><li><a class="nav__link" href="#rules" data-target="rules"><span class="nav__num">03</span><span>Правила проверки</span></a></li><li><a class="nav__link" href="#levels" data-target="levels"><span class="nav__num">04</span><span>Система уровней</span></a></li><li><a class="nav__link" href="#call" data-target="call"><span class="nav__num">05</span><span>Вызов игрока</span></a></li><li><a class="nav__link" href="#process" data-target="process"><span class="nav__num">06</span><span>Процесс проверки</span></a></li><li><a class="nav__link" href="#cringe" data-target="cringe"><span class="nav__num">07</span><span>Запрещённые модификации</span></a></li></ul>
+      </div>
+      <div class="nav__group" data-part="2">
+        <div class="nav__label">Часть 2 · 2 LVL</div>
+        <ul class="nav__list"><li><a class="nav__link" href="#p2-intro" data-target="p2-intro"><span class="nav__num">01</span><span>Вступление</span></a></li><li><a class="nav__link" href="#p2-rules" data-target="p2-rules"><span class="nav__num">02</span><span>Правила проверки</span></a></li><li><a class="nav__link" href="#p2-si" data-target="p2-si"><span class="nav__num">03</span><span>System Informer</span></a></li><li><a class="nav__link" href="#p2-paths" data-target="p2-paths"><span class="nav__num">04</span><span>PathsParser</span></a></li><li><a class="nav__link" href="#p2-journal" data-target="p2-journal"><span class="nav__num">05</span><span>Journal Trace</span></a></li><li><a class="nav__link" href="#p2-reg" data-target="p2-reg"><span class="nav__num">06</span><span>RegScanner</span></a></li><li><a class="nav__link" href="#p2-sheet" data-target="p2-sheet"><span class="nav__num">07</span><span>Шпаргалка</span></a></li><li><a class="nav__link" href="#p2-mice" data-target="p2-mice"><span class="nav__num">08</span><span>Макросы на мышках</span></a></li><li><a class="nav__link" href="#p2-ahk" data-target="p2-ahk"><span class="nav__num">09</span><span>AutoHotKey</span></a></li><li><a class="nav__link" href="#p2-doom" data-target="p2-doom"><span class="nav__num">10</span><span>DoomsDay</span></a></li><li><a class="nav__link" href="#p2-every" data-target="p2-every"><span class="nav__num">11</span><span>Search Everything</span></a></li><li><a class="nav__link" href="#p2-mc" data-target="p2-mc"><span class="nav__num">12</span><span>Minecraft-клиенты</span></a></li><li><a class="nav__link" href="#p2-last" data-target="p2-last"><span class="nav__num">13</span><span>LastActivity &amp; Prefetch</span></a></li><li><a class="nav__link" href="#p2-jar" data-target="p2-jar"><span class="nav__num">14</span><span>JAR</span></a></li><li><a class="nav__link" href="#p2-bam" data-target="p2-bam"><span class="nav__num">15</span><span>BAM</span></a></li><li><a class="nav__link" href="#p2-svc" data-target="p2-svc"><span class="nav__num">16</span><span>Службы Windows</span></a></li><li><a class="nav__link" href="#p2-dll" data-target="p2-dll"><span class="nav__num">17</span><span>Поиск DLL</span></a></li></ul>
+      </div>
+    </nav>
+
+    <div class="sidebar__foot">
+      <span>51 фото</span>
+      <span>v1.0</span>
+    </div>
+  </aside>
+
+  <main class="main" id="top">
+    <div class="wrap">
+
+    <header class="hero">
+      <div class="hero__inner">
+        <div class="hero__part"><span class="dot"></span>Часть 1 · 1 LVL</div>
+        <h1>Windows SS Guide<br><span class="outline">for APvPClub</span> <span class="accent">1 LVL</span></h1>
+        <div class="hero__lvl">Проверка на читы · ScreenShare · <b>полный регламент</b></div>
+        <p class="hero__lead">Вы обязаны использовать данный гайд для проверок, так как в нём собрана вся нужная и полезная информация, которая может помочь вам найти стороннее ПО у игрока во время ScreenShare.</p>
+        <p class="hero__lead" style="margin-top:18px;font-size:15px;color:var(--text-mute)">Для более быстрого перемещения по данному документу, можно использовать специальную секцию, которая находится слева в углу.</p>
+        <div class="hero__meta">
+          <span class="chip"><b>7</b> вопросов</span>
+          <span class="chip"><b>13</b> правил</span>
+          <span class="chip"><b>3</b> уровня</span>
+          <span class="chip"><b>11</b> программ</span>
+          <span class="chip"><b>80+</b> запрещённых модов</span>
+        </div>
+      </div>
+      <div class="hero__hint"><span class="line"></span>Листайте вниз</div>
+    </header>
+
+    <section class="section reveal" id="intro" data-part="1" aria-labelledby="intro-t">
+      <div class="section__kicker">Основы проверки</div>
+      <h2 class="title" id="intro-t"><span class="section__num">01</span>Вступление</h2>
+      <h3>Что такое SS?</h3>
+      <p class="">SS (ScreenShare) — это сокращённая формулировка понятия «проверка на читы».</p>
+      <h3>Условия при вызове на проверку</h3>
+      <div class="step-label">I</div>
+      <p class="">Первым делом нужно убедиться, что человек не находится афк, вам необходимо записать активность игрока на видео, предварительно зайдя к нему в игру произведя некоторые махинации: 1) <code>/goto</code> &lt;никнейм игрока&gt; или 2)<code>/find</code> &lt;никнейм игрока&gt;, а после <code>/server</code> &lt;айди сервера, например: BW-C1&gt;.</p>
+      <div class="step-label">II</div>
+      <p class="">Если режим не позволяет телепортироваться, к примеру: FastBridge, BuildFFA, то данном случае нам нужно вызывать игрока по активности в чате (либо ждём сообщения от игрока, либо проверяющий сам напишет с дизгайсом (<code>/nick</code>) сообщения подозреваемому, если подозреваемый ответил - вызываете).</p>
+      <div class="step-label">III</div>
+      <p class="">Если режим не позволяет телепортироваться, к примеру: FastBridge, BuildFFA, то не всегда нужно смотреть активность в чате. Если игрок ваш сосед на FastBridge или стоит на спавне BuildFFA, то можно просто записать его взаимодействия с игрой. Также, если вы не хотите доказывать что игрок не афк с помощью активности в чате, то вы можете искать его на режиме, чтобы заснять его взаимодействия с игрой, только учтите, что данные действия более долгие, чем показать активность в чате.</p>
+      <aside class="callout callout--info reveal"><span class="callout__label">Запомните</span>
+        <p>Условия проверки — это не формальность. Если хотя бы одно из них не выполнено, вызов на проверку считается недействительным.</p>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="faq" data-part="1" aria-labelledby="faq-t">
+      <div class="section__kicker">FAQ</div>
+      <h2 class="title" id="faq-t"><span class="section__num">02</span>Вопросы по ходу проведения проверок</h2>
+      <div class="qa" data-stagger>
+        <div class="qa__item reveal"><div class="qa__q"><span class="n">Q01</span><span>Что делать, если игрок с телефона?</span></div><p class="qa__a">Если игрок использует телефон, то в данном случае нам придётся заблокировать его по пункту 3.1.1 на 45 дней (Неподдерживаемое устройство).</p></div>
+        <div class="qa__item reveal"><div class="qa__q"><span class="n">Q02</span><span>Что делать, если мне нужно срочно идти, а я не успею полностью провести проверку?</span></div><p class="qa__a">В течении одной - две минуты нужно найти себе замену (другого проверяющего, который сможет проверить), если такого не находиться, то пишите ГП (главному проверяющему) или кому-то из ЗГП(Зам. Главного проверяющего) по форме: 1. Ник игрока, 2. причина по которой вы не смогли провести всю проверку. В данном случае наказания за не полную проверку не последует.</p></div>
+        <div class="qa__item reveal"><div class="qa__q"><span class="n">Q03</span><span>Что делать, если игрок ведет себя неадекватно после вызова на проверку (оскорбления проверяющего, родни проверяющего, оскорбления администрации, оскорбления проекта, других участников персонала и т.д)?</span></div><p class="qa__a">В данном случае игроку будет выдана блокировка на 45д по причине 3.1.1 (Неадекватное поведение на проверке).</p></div>
+        <div class="qa__item reveal"><div class="qa__q"><span class="n">Q04</span><span>Что делать, если игрок использует linux или MacOS?</span></div><p class="qa__a">Если вы вызвали игрока, а у него операционная система не Windows, то в этом случае есть 2 варианта. Когда вы получаете должность MODER вам автоматически выдается гайд на 2 лвл сс, там уже будут прописаны гайды на эти операционные системы, но если вы не понимаете, то тогда есть ещё один вариант: Отписать ГП или же ЗГП, чтобы они помогли вам с вашей проблемой.</p></div>
+        <div class="qa__item reveal"><div class="qa__q"><span class="n">Q05</span><span>Что делать, если у человека нету на компьютере Java и за счёт этого не работает jd-gui?</span></div><p class="qa__a">В данном случае создаете у себя на компьютере отдельную папку, и перекидываете подозрительный мод к себе на компьютер, затем проверяете его у себя, а затем на видеозаписи удаляете, чтобы к вам не было вопросов.</p></div>
+        <div class="qa__item reveal"><div class="qa__q"><span class="n">Q06</span><span>Что делать, если проверяемый мешает проведению проверки?</span></div><p class="qa__a">Если игрок специально мешают проведению проверки, не отпуская мышку или намеренно закрывает программы, вы должны предупредить его о помехе проверки. За намеренные действия вы можете выдавать предупреждения.Максимальное количество - 3. Если игрок продолжает создавать помеху, вы в праве закончить проверку и выдать ему блокировку по причине 3.1.1 (Помеха проведению проверки) сроком на 45 дней.</p></div>
+        <div class="qa__item reveal"><div class="qa__q"><span class="n">Q07</span><span>Что делать, если у игрока мут?</span></div><p class="qa__a">В данном случае, вам необходимо попросить игрока добавить вас в дискорд.</p></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="rules" data-part="1" aria-labelledby="rules-t">
+      <div class="section__kicker">Дисциплина</div>
+      <h2 class="title" id="rules-t"><span class="section__num">03</span>Правила для проведения проверки</h2>
+      <div class="rules" data-stagger>
+        <div class="rule reveal"><span class="rule__n">01</span><div class="rule__t">Каждый проверяющий обязан вести запись с самого начала проведения проверки и вплоть до выхода с AnyDesk/RuDeskTop.</div></div>
+        <div class="rule reveal"><span class="rule__n">02</span><div class="rule__t">Если после скачивания AnyDesk у игрока обнаруживаются проблемы с программой, то необходимо выдать новые 5 минут на скачивание RuDeskTop, предварительно уточнив у игрока его страну проживания.</div></div>
+        <div class="rule reveal"><span class="rule__n">03</span><div class="rule__t">Проверяющему категорически запрещено просматривать личные переписки/приложения/файлы с конфиденциальной информацией и т.д. В этот список попадает, но не ограничивается: Telegram, VKонтакте, и другие социальные сети игрока.</div></div>
+        <div class="rule reveal"><span class="rule__n">04</span><div class="rule__t">Игрок имеет право записывать проверку. Вы же в свою очередь не имеете права ее завершать и блокировать игрока за это.</div></div>
+        <div class="rule reveal"><span class="rule__n">05</span><div class="rule__t">Запрещено вызывать игроков с рангом “YouTube” во время проведения прямой трансляции. Проверка может проводиться только после завершения.</div></div>
+        <div class="rule reveal"><span class="rule__n">06</span><div class="rule__t">Во время проверки игроку запрещено находиться в Discord/Telegram с включенной демонстрацией экрана. В этом случае вы обязаны отключить демонстрацию экрана и продолжить проверку.</div></div>
+        <div class="rule reveal"><span class="rule__n">07</span><div class="rule__t">Во время проверки вы обязательно должны убедиться, что игрок не стоит АФК(в этом случае проверку нельзя проводить).</div></div>
+        <div class="rule reveal"><span class="rule__n">08</span><div class="rule__t">Если игрок не отвечает вам в течении 2-х минут, то вы обязаны кикнуть его с сервера следующим сообщением (обязательно делайте это, т.к у игрока может быть отключен чат):<div class="rule__code"><code>/kick [nick] Вы вызваны на проверку. Напишите в дс - [ваш дс]. У вас 3 минуты.</code></div></div></div>
+        <div class="rule reveal"><span class="rule__n">09</span><div class="rule__t">Если вы нашли постороннее ПО, запущенное менее или ровно 8 дней назад - бан по 3.1.1 (обнаружено ПО).</div></div>
+        <div class="rule reveal"><span class="rule__n">10</span><div class="rule__t">Если у игрока есть проблемы со скачиванием Anydesk, вы должны и обязаны предоставить ему альтернативные варианты – программы или RudeskTop.</div></div>
+        <div class="rule reveal"><span class="rule__n">11</span><div class="rule__t">Если игрок купил разбан аккаунта, то возможность вызвать его на SS будет только через 8 дней.</div></div>
+        <div class="rule reveal"><span class="rule__n">12</span><div class="rule__t">Если на игрока, купившего разбан, приходят жалобы от других игроков или античита, проведение проверки будет доступно строго после 3х дней с момента покупки</div></div>
+        <div class="rule reveal"><span class="rule__n">13</span><div class="rule__t">Все программы с этого гайда вы должны использовать на проверке. исключение: System Informer.Если после просмотра ваших проверок у вас будет не использовано какое-либо кол-во программ, то мы имеем полное право выдать вам предупреждение.</div></div>
+      </div>
+      <aside class="callout callout--danger reveal"><span class="callout__label">Важно</span>
+        <p>Нарушение правил проведения проверки — это основание для предупреждения проверяющему, а не для бана игрока.</p>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="levels" data-part="1" aria-labelledby="levels-t">
+      <div class="section__kicker">Ранги</div>
+      <h2 class="title" id="levels-t"><span class="section__num">04</span>Система уровней</h2>
+      <p class="">Всего существует 3 уровня проверяющих:</p>
+      <div class="lvl" data-stagger>
+        <div class="lvl__card reveal"><div class="lvl__head">1 LEVEL</div><div class="lvl__body">Базовые знания в проверках, может проверять игроков до GOLD (исключения: топеры, паркур не в счёт).</div></div>
+        <div class="lvl__card reveal"><div class="lvl__head">2 LEVEL</div><div class="lvl__body">Более продвинутые знания в проверках, может проверять игроков до ULTRA (исключения: топеры, паркур не в счёт).</div></div>
+        <div class="lvl__card reveal"><div class="lvl__head">3 LEVEL</div><div class="lvl__body">Продвинутые знания в проверках, может проверять всех, кроме людей выше себя рангом.</div></div>
+      </div>
+      <h3>Как повысить уровень проверяющего?</h3>
+      <h4>Вся информация о первом уровне</h4>
+      <p class="">Первый уровень получается через прохождения экзамена. Люди, у которых нету первого уровня - это HELPER. Вы находитесь в специальной беседе, в которой вы записываетесь на экзамен 1 уровня. Зачастую проводит эти экзамены Зам.Главного проверяющего Ynikee (по всем вопросам экзамена к нему).</p>
+      <h4>Вся информация о втором уровне</h4>
+      <p class="">Второй уровень - это более продвинутые знания с более продвинутыми правами. Зачастую проводит эти экзамены Главный проверяющий AviaExplorer (по всем вопросам экзамена к нему).</p>
+      <h4>Вся информация о третьем уровне</h4>
+      <p class="">Третий уровень - это продвинутые знания с максимальными правами. Зачастую проводит эти экзамены Зам. Главного проверяющего InspectrGavrilov (по всем вопросам экзамена к нему).</p>
+    </section>
+
+    <section class="section reveal" id="call" data-part="1" aria-labelledby="call-t">
+      <div class="section__kicker">Практика</div>
+      <h2 class="title" id="call-t"><span class="section__num">05</span>Вызов игрока на проверку</h2>
+      <p class="">1. Перед вызовом на проверку вам необходимо соблюсти все условия проверки.</p>
+      <h3>Игрок без мута</h3>
+      <p class="">2. После вызова игрока на проверку вам необходимо проверить наличие мута у игрока через <code>/muteinfo</code> &lt;Ник игрока&gt;. Если мут не был обнаружен, то вы пишите игроку по порядку в лс <code>/m</code> &lt;Ник игрока&gt;</p>
+      <div class="chat">
+        <div class="msg"><span class="msg__dot"></span><span class="msg__txt">1) Здравствуйте, Вы вызваны на проверку по подозрению в использовании читов.</span></div>
+        <div class="msg"><span class="msg__dot"></span><span class="msg__txt">2) На выполнение у вас есть 5 минут.</span></div>
+        <div class="msg"><span class="msg__dot"></span><span class="msg__txt">3) Скачивайте Anydesk по ссылке https://anydesk.com/ru/downloads/</span></div>
+      </div>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Сообщения игроку · AnyDesk">
+          <img src="assets/img/p1b_011.png" alt="Сообщения игроку · AnyDesk" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">01</span>Сообщения игроку · AnyDesk</figcaption>
+      </figure>
+      <p class="">Если у вас или у проверяемого не работает AnyDesk то вы пишете:</p>
+      <p class="">4) Из-за неполадок на стороне Anydesk вам нужно установить программу RuDeskTop.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Сообщение при нерабочем AnyDesk">
+          <img src="assets/img/p1b_013.png" alt="Сообщение при нерабочем AnyDesk" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">02</span>Сообщение при нерабочем AnyDesk</figcaption>
+      </figure>
+      <h3>Если у игрока мут</h3>
+      <p class="">2.1. Если у игрока всё таки есть мут, то вам необходимо написать игроку в данном порядке:</p>
+      <div class="chat">
+        <div class="msg"><span class="msg__dot"></span><span class="msg__txt">1) Здравствуйте, Вы вызваны на проверку по подозрению в использовании читов.</span></div>
+        <div class="msg"><span class="msg__dot"></span><span class="msg__txt">2) На выполнение у вас есть 5 минут.</span></div>
+        <div class="msg"><span class="msg__dot"></span><span class="msg__txt">3) Напишите мне в дс &lt;ваш дс&gt; для прохождение проверки.</span></div>
+      </div>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Сообщения игроку с мутом">
+          <img src="assets/img/p1b_017.png" alt="Сообщения игроку с мутом" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">03</span>Сообщения игроку с мутом</figcaption>
+      </figure>
+      <h3>Если игрок вышел после вызова</h3>
+      <p class="">Если игрок вышел с сервера после вызова на проверку, то вы ждете 15-30 секунд. Если игрок не зашёл в течении этого времени, то выдаете блокировку по пункту: 3.1.1 (Выход с сервера, при вызове на проверку), если же вы кикнули игрока, то это правило не подходит для данного случая</p>
+      <h3>Если игрок молчит</h3>
+      <p class="">3. Когда вы вызвали игрока на проверку, и в течение 2 минут на видеозаписи видно как игрок двигается, но вам он не отвечает, то в данном случае вам нужно кикнуть его и в причине должно быть: Причина кика (проверка), Время которое у него есть (Например 5-2 = 3), и ваш дискорд куда он должен вам отписать</p>
+      <div class="code-wrap"><pre class="code"><code>/kick &lt;ник&gt; Напишите мне в дс &lt;ваш дискорд&gt; для прохождения проверки.
+У вас 3 минуты</code></pre></div>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Причина кика · пример на сервере">
+          <img src="assets/img/p1b_018.png" alt="Причина кика · пример на сервере" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">04</span>Причина кика · пример на сервере</figcaption>
+      </figure>
+      <h3>Если игрок признался</h3>
+      <p class="">4. Если после вызова на проверку игрок пишет вам: “Я играю с читами”, “Я с кликером, бань” и т.д., то вы баните его по причине 3.1.1 (Признание) на 8 дней. Но если игрок пишет: “У меня есть кликер, но я щас без него” вам необходимо провести проверку и удостовериться в действительности его слов.</p>
+      <aside class="callout callout--danger reveal"><span class="callout__label">Бан 8 дней</span>
+        <p>Признание = бан по 3.1.1 на 8 дней.</p>
+      </aside>
+      <p class="">5. После того, как игрок сказал вам свой код от AnyDesk вы просто подключаетесь к нему.</p>
+    </section>
+
+    <section class="section reveal" id="process" data-part="1" aria-labelledby="process-t">
+      <div class="section__kicker">1 LVL · практика</div>
+      <h2 class="title" id="process-t"><span class="section__num">06</span>Процесс проверки Windows</h2>
+      <p class="">После того как вы зашли в AnyDesk человека, вам необходимо проверить дал ли вам все права подозреваемый.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: AnyDesk · повышенные права не выданы">
+          <img src="assets/img/p1c_009.png" alt="AnyDesk · повышенные права не выданы" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">05</span>AnyDesk · повышенные права не выданы</figcaption>
+      </figure>
+      <p class="">На скриншоте видно, что игрок не дал повышенные права — попросите его об этом. Затем проверяйте, что все разрешения выданы.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: AnyDesk · доступ не предоставлен вообще">
+          <img src="assets/img/p1c_013.png" alt="AnyDesk · доступ не предоставлен вообще" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">06</span>AnyDesk · доступ не предоставлен вообще</figcaption>
+      </figure>
+      <p class="">На этом скриншоте видно, что никакие права вам не даны, ничего делать вы не сможете. Просим игрока, чтобы вам дали определённые права. Чтобы мы смогли провести комфортную проверку, то вам нужно включить буфер обмена в AnyDesk, затем доступ к мышке и клавиатуре и передачи файлов. Также вам нужно сделать так, чтобы у вас стояли одинаковые языки ввода.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: AnyDesk · какие разрешения включить">
+          <img src="assets/img/p1c_014.png" alt="AnyDesk · какие разрешения включить" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">07</span>AnyDesk · какие разрешения включить</figcaption>
+      </figure>
+      <h3>Скрытые элементы</h3>
+      <p class="">Первым делом, перед тем как посмотреть папки нам нужно включить скрытые элементы. Заходим в проводник, затем:</p>
+      <h4>Windows 10</h4>
+      <p class="">Windows 10: “Вид” “Параметры” “Вид”.</p>
+      <div class="shots shots--2">
+        <figure class="shot reveal">
+          <button class="frame" type="button" aria-label="Открыть изображение: Проводник · вкладка «Вид»">
+            <img src="assets/img/p1c_017.png" alt="Проводник · вкладка «Вид»" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="fig-n">08</span>Проводник · вкладка «Вид»</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <button class="frame" type="button" aria-label="Открыть изображение: Параметры → вкладка «Вид»">
+            <img src="assets/img/p1c_018.png" alt="Параметры → вкладка «Вид»" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="fig-n">09</span>Параметры → вкладка «Вид»</figcaption>
+        </figure>
+      </div>
+      <h4>Windows 11</h4>
+      <p class="">Windows 11: “…” “Параметры” “Вид”.</p>
+      <div class="shots shots--2">
+        <figure class="shot reveal">
+          <button class="frame" type="button" aria-label="Открыть изображение: Проводник · вкладка «Вид»">
+            <img src="assets/img/p1c_019.png" alt="Проводник · вкладка «Вид»" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="fig-n">10</span>Проводник · вкладка «Вид»</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <button class="frame" type="button" aria-label="Открыть изображение: Параметры → вкладка «Вид»">
+            <img src="assets/img/p1c_020.png" alt="Параметры → вкладка «Вид»" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="fig-n">11</span>Параметры → вкладка «Вид»</figcaption>
+        </figure>
+      </div>
+      <p class="">После перехода по данному пути вы должны повторить настройки во вкладке “Вид”.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Проводник · скрытые элементы включены">
+          <img src="assets/img/p1c_023.png" alt="Проводник · скрытые элементы включены" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">12</span>Проводник · скрытые элементы включены</figcaption>
+      </figure>
+      <h3>Prefetch</h3>
+      <p class="">Нажимаем <code>Win + R</code> и пишем prefetch. Там содержиться кэш<code>.exe</code> файлов, если видем запрещенное ПО за &lt;8 дней, то баним. Пример:</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Prefetch · содержимое папки">
+          <img src="assets/img/p1c_024.png" alt="Prefetch · содержимое папки" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">13</span>Prefetch · содержимое папки</figcaption>
+      </figure>
+      <h3>Recent</h3>
+      <p class="">Нажимаем <code>Win + R</code> и пишем recent. Там содержаться большинство файлов которые запускались пользователем, просматриваем на наличие запрещенного ПО. Пример:</p>
+      <h3>Recycle.bin</h3>
+      <p class="">Нажимаем <code>Win + R</code> и пишем C:$Recycle.bin. После чего просматриваем когда игрок очищал корзину, если видем что после вызова на проверку - бан. Дополнение: Проверяем Recycle.bin на всех дисках игрока, если у игрока на одном из дисков чистилась корзина после вызова - бан. Пример:</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Recycle.bin · содержимое корзины">
+          <img src="assets/img/p1c_027.png" alt="Recycle.bin · содержимое корзины" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">14</span>Recycle.bin · содержимое корзины</figcaption>
+      </figure>
+      <h3>.minecraft</h3>
+      <p class="">Нажимаем <code>Win + R</code> и пишем <code>%appdata%</code>, затем ищем.minecraft и проверяем versions, mods. Если видим читы меньше или ровно 8 дней назад - баним. Если видим подозрительный мод, то проверяем его через luyten. Так же заходим в майнкрафт игрока -&gt; настройки -&gt; пакеты ресурсов -&gt; открыть папку с пакетами ресурсов, и смотрим какая папка открылась, если.minecraft то выходим, если другая, то проверяем.</p>
+      <h3>Journal Tool</h3>
+      <p class="">Программа которая читает USN журнал и делает его в удобном интерфейсе.</p>
+      <p class="">При запуске программы ждем пока прогрузится журнал, затем ставим галочки на: Deleted, Renamed From, Renamed To</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Journal Tool · нужные галочки">
+          <img src="assets/img/p1c_028.png" alt="Journal Tool · нужные галочки" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">15</span>Journal Tool · нужные галочки</figcaption>
+      </figure>
+      <p class="">В поиске пишем разрешения файлов, например:<code>.dll</code><code>.zip</code><code>.jar</code><code>.rar</code><code>.exe</code> Также если у игрока мышка Bloody можно посмотреть историю через поиск вписав: device<code>.log</code> (Ставим галочку на Data Changed)</p>
+      <p class="">Но USN журнал можно очистить через Fsutil, как найти Fsutil будет далее в гайде. (В самом Journal Tool поиске есть смысл посмотреть fsutil)</p>
+      <p class="">Здесь вы можете заметить, что игрок удалил SpeedAutoClicker.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Journal Tool · удаление SpeedAutoClicker">
+          <img src="assets/img/p1c_032.png" alt="Journal Tool · удаление SpeedAutoClicker" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">16</span>Journal Tool · удаление SpeedAutoClicker</figcaption>
+      </figure>
+      <h4>Признаки удаления через корзину</h4>
+      <div class="code-wrap"><pre class="code"><code>C:\Users\&lt;Имя пользователя&gt;\Downloads\Autoclicker.exe - Renamed From
+C:\$.Recycle.bin\$IA491A.exe - Renamed to
+C:\$Recycle.bin\$IA491A.exe - Deleted</code></pre></div>
+      <h4>Признаки удаления без корзины</h4>
+      <div class="code-wrap"><pre class="code"><code>C:\Users\Admin\Downloads\Autoclicker.exe - Deleted</code></pre></div>
+      <h3>Everything 1.5 Alpha</h3>
+      <p class="">Everything- это программа, которая считывает ВСЕ файлы, которые есть на компьютере, даже те, которые были скачаны, но не открывались. также Everything смотри файлы по весу, по пути и по дате.</p>
+      <p class="">Если вам не нравится что весь фон черный, то сверху найдите view, затем theme и выбираете фон.</p>
+      <p class="">Сначала в Everything мы пишем:</p>
+      <div class="code-wrap"><pre class="code"><code>*exe; .rar; .zip; .jar; Autoclicker; Clicker; SpeedAutoClicker</code></pre></div>
+      <p class="">Пишем всё по отдельности, а не одним шаблоном.</p>
+      <p class="">Затем вводите:</p>
+      <div class="code-wrap"><pre class="code"><code>*.jar size:21kb-10mb utf8content:net/java/s.class utf8content:net/java/f.class</code></pre></div>
+      <p class="">(это всё один шаблон) и проверяете: если у игрока нашло какой-либо<code>.jar</code> файл, то открываете его 2 раза ЛКМ, на крайний случай проверяете через luyten. Открылся чит — бан.</p>
+      <div class="shots shots--2">
+        <figure class="shot reveal">
+          <button class="frame" type="button" aria-label="Открыть изображение: Everything · шаблон поиска">
+            <img src="assets/img/p1c_035.png" alt="Everything · шаблон поиска" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="fig-n">17</span>Everything · шаблон поиска</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <button class="frame" type="button" aria-label="Открыть изображение: Everything · фильтр по размеру">
+            <img src="assets/img/p1c_036.png" alt="Everything · фильтр по размеру" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="fig-n">18</span>Everything · фильтр по размеру</figcaption>
+        </figure>
+      </div>
+      <p class="">Потом вводим:</p>
+      <div class="code-wrap"><pre class="code"><code>size:21kb-10mb utf8content:net/java/s.class utf8content:net/java/f.class</code></pre></div>
+      <p class="">и ждём. После того как просканировало — смотрим: если есть какой-то файл, делаем его в<code>.jar</code>. Для этого заходим в проводник, затем на «Просмотреть».</p>
+      <p class="">Затем нажимаем на «Показать» → «Расширения имён файлов». Теперь в названиях файлов есть расширения: нажимаем «Переименовать» и меняем расширение на<code>.jar</code>.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Проводник · расширения имён файлов">
+          <img src="assets/img/p1c_037.png" alt="Проводник · расширения имён файлов" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">19</span>Проводник · расширения имён файлов</figcaption>
+      </figure>
+      <h3>BamParser</h3>
+      <p class="">Программа которая сканирует BAM entries, выводит список этих программ и показывает флаги на подозрительные файлы.</p>
+      <p class="">Запускаем программу и ждем пока она просканирует результат.</p>
+      <p class="">Слева сверху мы нажимаем галочку: Not signed Only</p>
+      <p class="">Обращаем внимание на файлы где во вкладке: Rules будут много флагов</p>
+      <div class="code-wrap"><pre class="code"><code>C:\Users\yy\AppData\Local\Temp\Rar$EXa10032.10199.rartemp\SpeedAutoClicker.exe</code></pre></div>
+      <p class="">Флаги в Rules: A, A3, F, F3, F7</p>
+      <p class="">Чтобы проверять файлы копируйте путь и через Everything смотрите файлы.</p>
+      <p class="">Если служба BAM будет выключена смотреть BamParser нет смысла.</p>
+      <h3>USBDriveLog</h3>
+      <p class="">Программа которая показывает последние взаимодействия с USB устройствами.</p>
+      <p class="">Запускаем программу и фильтруем по: UnPlug Time</p>
+      <p class="">Если после вызова на проверку игрок вытащил флешку с ПК то вы можете его забанить.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: USBDriveLog · последние USB-события">
+          <img src="assets/img/p1c_042.png" alt="USBDriveLog · последние USB-события" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">20</span>USBDriveLog · последние USB-события</figcaption>
+      </figure>
+      <h3>WinPrefetch</h3>
+      <p class="">WinPrefetch - это программа, которая позволяет нам смотреть файлы со службы SysMain (prefetch), а так же их структуру Если заходя в папку Prefetch мы видим что она пустая, то большая вероятность того что служба отключена, и смысла проверять WinPrefetch нету. Если всё работает нормально, то мы используем её. первым делом мы заходим WinPrefetch и ищем процессы CONHOST (файлы запущенные через CMD) и CONSENT (Файлы запущенные от имени Администратора) и смотрите структуру процессов на наличие читов. Главное проверяйте время процессов, если время процесса после вашего захода в AnyDesk (RuDeskTop), то такой процесс не стоит смотреть, надо смотреть те, ДО вызова на проверку, а также после вызова на проверку, но до того как вы попали в его Anydesk (RudeskTop)</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: WinPrefetch · структура процесса">
+          <img src="assets/img/p1c_043.png" alt="WinPrefetch · структура процесса" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">21</span>WinPrefetch · структура процесса</figcaption>
+      </figure>
+      <p class="">После того как вы проверили эти процессы ищем java и javaw и смотрим структуру этих процессов, видим подозрительные моды -проверяем через luyten, видим читы - бан.</p>
+      <h3>ShellBag</h3>
+      <p class="">Программа которая показывает взаимодействия с папками/файлами. Её плюс то что она не зависит от USN журнала.</p>
+      <p class="">После открытия программы нажимаем на кнопку: Анализ</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: ShellBag · кнопка «Анализ»">
+          <img src="assets/img/p1c_046.png" alt="ShellBag · кнопка «Анализ»" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">22</span>ShellBag · кнопка «Анализ»</figcaption>
+      </figure>
+      <p class="">После этого справа сверху нажимаем удаленные файлы и смотрим что игрок удалял.</p>
+      <p class="">Также в Everything пишем ShellBag и смотрим файлы с расширением<code>.ini</code>. Если вы видите что файл<code>.ini</code> шеллбага был изменен после вызова на проверку вы можете заблокировать игрока.</p>
+      <h3>ExecutableProgramList</h3>
+      <p class="">Программа которая показывает лист запущенных<code>.exe</code> файлов и показывает подробную информацию о них.</p>
+      <p class="">После открытия программы мы фильтруем файлы по: File last Modified</p>
+      <p class="">После этого мы листаем и ищем подозрительные<code>.exe</code> файлы</p>
+      <p class="">Пример подозрительного файла:</p>
+      <p class="">AyuGram - Например мы увидели что у AyuGram почему то нет описания, если видим что какие то популярные программы без описания или без АП, проверяем такие файлы.</p>
+      <p class="">На атрибуты тоже обращаем внимания если мы видим какие то файлы с атрибутами A + S + H, такие файлы обязательно надо проверять, потому что эти атрибуты означают что файл скрыт системно.</p>
+      <h3>JD-GUI</h3>
+      <p class="">Декомпилятор<code>.jar</code></p>
+      <p class="">Открываем программу и перетаскиваем туда нужный нам<code>.jar</code> файл</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: JD-GUI · декомпиляция .jar">
+          <img src="assets/img/p1c_049.png" alt="JD-GUI · декомпиляция .jar" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">23</span>JD-GUI · декомпиляция .jar</figcaption>
+      </figure>
+      <p class="">Например на скриншоте видно справа что это doomsday.</p>
+      <p class="">В JD-GUI мы смотрим каждый класс и ищем классы, например: killaura<code>.class</code>, autoclicker<code>.class</code> и тому подобные.</p>
+      <p class="">Если находим такие классы то баним игрока.</p>
+      <h3>LastActivityView</h3>
+      <p class="">Программа которая показывает список запущенных файлов.</p>
+      <p class="">Открываем программу и листаем ищем читы.</p>
+      <p class="">Также мы можем нажать: <code>Ctrl + F</code> и вписать javaw, java</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: LastActivityView · поиск javaw">
+          <img src="assets/img/p1c_052.png" alt="LastActivityView · поиск javaw" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">24</span>LastActivityView · поиск javaw</figcaption>
+      </figure>
+      <p class="">И обратить внимание на файлы которые были запущены после/до запуска Minecraft (javaw)</p>
+      <h3>System Informer (Process Hacker 2)</h3>
+      <p class="">Systeminformer - программа, которая проверяет оперативную память компьютера и не только.</p>
+      <p class="">Вы не сможете перекинуть эту программу со своего компьютера на компьютер игрока, поэтому либо вы скачиваете его через сайт с компьютера игрока, либо перекидываете.setup. После установки открывайте SystemInformer от имени Администратора, затем справа сверху есть строка поиска</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · строка поиска">
+          <img src="assets/img/p1c_055.png" alt="System Informer · строка поиска" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">25</span>System Informer · строка поиска</figcaption>
+      </figure>
+      <p class="">Пишем в нее процесс майнкрафта - javaw и выбираем самый большой по памяти процесс, затем нажимаем ПКМ и выбираем PROPERTIES</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · контекстное меню процесса">
+          <img src="assets/img/p1c_056.png" alt="System Informer · контекстное меню процесса" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">26</span>System Informer · контекстное меню процесса</figcaption>
+      </figure>
+      <p class="">Затем сверху мы ищем memory, потом нажимаем на options и убираем первые 2 галочки с &lt;Hide free pages&gt;, &lt;Hide reserved pages&gt; Нажимаем Strings</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · Memory → Options">
+          <img src="assets/img/p1c_059.png" alt="System Informer · Memory → Options" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">27</span>System Informer · Memory → Options</figcaption>
+      </figure>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · Strings">
+          <img src="assets/img/p1c_060.png" alt="System Informer · Strings" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">28</span>System Informer · Strings</figcaption>
+      </figure>
+      <p class="">Ждём пока просканирует (Может быть минуту, а может чуть больше) Нажимаем Filter, и выбираем Regex (case - insensitive)</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · Filter → Regex">
+          <img src="assets/img/p1c_063.png" alt="System Informer · Filter → Regex" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">29</span>System Informer · Filter → Regex</figcaption>
+      </figure>
+      <p class="">и вводим этот скрипт:</p>
+      <div class="code-wrap"><pre class="code"><code>(ASM:|H\(q=Zf@wDLF\?/d\?D&amp;|x/fC5K&lt;;i/f6I\-w\[|SMe;8#xj0s&lt;\+pyE&amp;bEZ|cR_A\^yv DVSXDYPQp\]|cortex|r\|\~\}Xnpo\&gt;\]_\^&#x27;@BA|WYX\-gih\&gt;rssK\{\|\|\[|net\/minecraft\ /client\/renderer\/RenderState\$\$Lambda\+0x000001e7d29d9930|7ba\{vsdkvhd\ }o\}w|Hba\{vsdkvhduy\{q|Fba\{vsdkvhdpxhz|Aba\{vsdkvhdnxhv|x\/mo\/c|Self Destruct|blessed|stubborn\.website|cortex|E S P|Hitbox:|Reach:|chs\/Main|chs\/Profiler|net\.minecraftforge\.ASMEventHandler\. 31\.wait\(long, int\)|magicthein|radioegor146|BaoBab:|b\/time|chs\/90|by\.kayn|ZDCoder|dream pool|TriggerBOT|forge\.commons\.|sjuuOiqotmus)</code></pre></div>
+      <h4>Что детектит скрипт</h4>
+      <div class="code-wrap"><pre class="code"><code>&gt; doomsday
+  - H(q=Zf@wDLF?/d?D&amp;
+  - x/fC5K&lt;;i/f6I-w[
+  - SMe;8#xj0s&lt;+pyE&amp;bEZ
+  - cR_A^yvDVSXDYPQp]
+  комментарий: бан, если нашло что-то из этого
+
+&gt; конвертор .jar --&gt; .dll
+  - magicthein
+  комментарий: бан, если нашло что-то из этого</code></pre></div>
+      <p class="">Если вы ничего не нашли, тогда закрываем все вкладки в System informer кроме основного процесса System Informer. Нажимаем на кнопку &lt;find handles or DLLs&gt;.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · Find handles or DLLs">
+          <img src="assets/img/p1c_068.png" alt="System Informer · Find handles or DLLs" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">30</span>System Informer · Find handles or DLLs</figcaption>
+      </figure>
+      <p class="">У нас открывается менюшка, в строку поиска мы пишем vape4dll. Что-то нашло - бан.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · результат поиска vape4dll">
+          <img src="assets/img/p1c_071.png" alt="System Informer · результат поиска vape4dll" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">31</span>System Informer · результат поиска vape4dll</figcaption>
+      </figure>
+      <h3>Event Viewer</h3>
+      <p class="">Журнал событий Windows.</p>
+      <p class="">Как пользоваться? Чтобы открыть мы нажимаем <code>Win + R</code> и вписываем: eventvwr после этого мы раскрываем “Журналы Windows” и заходим во вкладку “Система”</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Event Viewer · запуск eventvwr">
+          <img src="assets/img/p1c_072.png" alt="Event Viewer · запуск eventvwr" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">32</span>Event Viewer · запуск eventvwr</figcaption>
+      </figure>
+      <p class="">В открывшейся вкладке слева мы заходим в “Фильтр текущего журнала”.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Event Viewer · фильтр текущего журнала">
+          <img src="assets/img/p1c_075.png" alt="Event Viewer · фильтр текущего журнала" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">33</span>Event Viewer · фильтр текущего журнала</figcaption>
+      </figure>
+      <p class="">В открывшемся окне мы вписываем в строку &lt;Все коды событий&gt; специальные коды указанные ниже.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Event Viewer · коды событий">
+          <img src="assets/img/p1c_078.png" alt="Event Viewer · коды событий" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">34</span>Event Viewer · коды событий</figcaption>
+      </figure>
+      <p class="">Пример полезных дампов:</p>
+      <ul class="list list--num">
+        <li>1. Система ID 104 -&gt; Показывает очищенные журналы в eventvwr (Например если игрок очистит журнал, так можно задетектить это)</li>
+        <li>2. Журналы приложений и служб -&gt; Microsoft -&gt; Windows -&gt; Ntfs -&gt; Operations ID 501 -&gt; Показывает использование fsutil usn deletejournal (Смотрим за 8 дней ВАЖНО что обращаем внимание на то кто использовал снизу написано, если fsutil использовала Система то мы не можем заблокировать, если использовал игрок то бан за использование fsutil)</li>
+      </ul>
+    </section>
+
+    <section class="section reveal" id="cringe" data-part="1" aria-labelledby="cringe-t">
+      <div class="section__kicker">Cringe · словарь</div>
+      <h2 class="title" id="cringe-t"><span class="section__num">07</span>Список запрещённых модификаций</h2>
+      <p class="">Список не содержит ВСЕ запрещённые моды и программы — только самые популярные читы. Если название найдено на компьютере игрока, это повод проверять дальше.</p>
+
+      <div class="dict" id="cheatDict">
+        <div class="dict__bar">
+          <label class="dict__search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="cheatSearch" type="search" placeholder="Поиск по названию — doomsday, vape, wurst…" autocomplete="off" spellcheck="false">
+          </label>
+          <span class="dict__count" id="cheatCount">60 / 60</span>
+          <div class="dict__filters">
+            <button class="fbtn is-active" type="button" data-type="all">Все</button>
+            <button class="fbtn" type="button" data-type="cheat">Чит-клиенты</button>
+            <button class="fbtn" type="button" data-type="mod">Модификации</button>
+            <button class="fbtn" type="button" data-type="other">Прочие</button>
+          </div>
+        </div>
+        <div class="dict__list">
+          <div class="entry" data-name="AimBot" data-type="other">
+            <span class="entry__name">AimBot</span>
+            <span class="entry__type"><span class="badge badge--other">Прочие</span></span>
+          </div>
+          <div class="entry" data-name="Akrien" data-type="cheat">
+            <span class="entry__name">Akrien</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Aresclient" data-type="cheat">
+            <span class="entry__name">Aresclient</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Asterion" data-type="cheat">
+            <span class="entry__name">Asterion</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Atomic" data-type="cheat">
+            <span class="entry__name">Atomic</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Augustus" data-type="cheat">
+            <span class="entry__name">Augustus</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Autoattack" data-type="mod">
+            <span class="entry__name">Autoattack</span>
+            <span class="entry__type"><span class="badge badge--mod">Модификация</span></span>
+          </div>
+          <div class="entry" data-name="AutoClicker" data-type="ban">
+            <span class="entry__name">AutoClicker</span>
+            <span class="entry__type"><span class="badge badge--ban">Запрещённая программа</span></span>
+          </div>
+          <div class="entry" data-name="Bleachhack" data-type="cheat">
+            <span class="entry__name">Bleachhack</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Blinkly" data-type="other">
+            <span class="entry__name">Blinkly</span>
+            <span class="entry__type"><span class="badge badge--other">Прочие</span></span>
+          </div>
+          <div class="entry" data-name="Catlavan" data-type="cheat">
+            <span class="entry__name">Catlavan</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Celestial" data-type="cheat">
+            <span class="entry__name">Celestial</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Cucklord" data-type="cheat">
+            <span class="entry__name">Cucklord</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Delta" data-type="cheat">
+            <span class="entry__name">Delta</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Dimasik client" data-type="cheat">
+            <span class="entry__name">Dimasik client</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Doomsday" data-type="cheat">
+            <span class="entry__name">Doomsday</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Dream" data-type="cheat">
+            <span class="entry__name">Dream</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Drip" data-type="cheat">
+            <span class="entry__name">Drip</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Entropy" data-type="cheat">
+            <span class="entry__name">Entropy</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="ESP" data-type="other">
+            <span class="entry__name">ESP</span>
+            <span class="entry__type"><span class="badge badge--other">Прочие</span></span>
+          </div>
+          <div class="entry" data-name="Essence" data-type="cheat">
+            <span class="entry__name">Essence</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Expensive" data-type="cheat">
+            <span class="entry__name">Expensive</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="FakeLag" data-type="other">
+            <span class="entry__name">FakeLag</span>
+            <span class="entry__type"><span class="badge badge--other">Прочие</span></span>
+          </div>
+          <div class="entry" data-name="FDP" data-type="cheat">
+            <span class="entry__name">FDP</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Freecam" data-type="mod">
+            <span class="entry__name">Freecam</span>
+            <span class="entry__type"><span class="badge badge--mod">Модификация</span></span>
+          </div>
+          <div class="entry" data-name="Huzuni" data-type="cheat">
+            <span class="entry__name">Huzuni</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Impact" data-type="cheat">
+            <span class="entry__name">Impact</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Karma" data-type="cheat">
+            <span class="entry__name">Karma</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Liquidbounce" data-type="cheat">
+            <span class="entry__name">Liquidbounce</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Marloww Crystal Optimizer" data-type="mod">
+            <span class="entry__name">Marloww Crystal Optimizer</span>
+            <span class="entry__type"><span class="badge badge--mod">Модификация</span></span>
+          </div>
+          <div class="entry" data-name="Matix" data-type="cheat">
+            <span class="entry__name">Matix</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Meteor client" data-type="cheat">
+            <span class="entry__name">Meteor client</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Moonhack" data-type="cheat">
+            <span class="entry__name">Moonhack</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Nodus" data-type="cheat">
+            <span class="entry__name">Nodus</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Noise" data-type="cheat">
+            <span class="entry__name">Noise</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Nursultan" data-type="cheat">
+            <span class="entry__name">Nursultan</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="PulseLauncher / PulseVisuals" data-type="cheat">
+            <span class="entry__name">PulseLauncher / PulseVisuals</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Raven" data-type="cheat">
+            <span class="entry__name">Raven</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="RockSnow" data-type="cheat">
+            <span class="entry__name">RockSnow</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Rogalik client" data-type="cheat">
+            <span class="entry__name">Rogalik client</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Rusherhack" data-type="cheat">
+            <span class="entry__name">Rusherhack</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Sigmaclient" data-type="cheat">
+            <span class="entry__name">Sigmaclient</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Slap" data-type="cheat">
+            <span class="entry__name">Slap</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Slinkly" data-type="cheat">
+            <span class="entry__name">Slinkly</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Tapemouse" data-type="other">
+            <span class="entry__name">Tapemouse</span>
+            <span class="entry__type"><span class="badge badge--other">Прочие</span></span>
+          </div>
+          <div class="entry" data-name="Thunderhack" data-type="cheat">
+            <span class="entry__name">Thunderhack</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Trajectory preview" data-type="other">
+            <span class="entry__name">Trajectory preview</span>
+            <span class="entry__type"><span class="badge badge--other">Прочие</span></span>
+          </div>
+          <div class="entry" data-name="Tuke" data-type="cheat">
+            <span class="entry__name">Tuke</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Unicorn" data-type="cheat">
+            <span class="entry__name">Unicorn</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Vape Lite" data-type="cheat">
+            <span class="entry__name">Vape Lite</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="VapeV4" data-type="cheat">
+            <span class="entry__name">VapeV4</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Wexside" data-type="cheat">
+            <span class="entry__name">Wexside</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Whiteout" data-type="cheat">
+            <span class="entry__name">Whiteout</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Wurst" data-type="cheat">
+            <span class="entry__name">Wurst</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="Xaero`s MiniMap" data-type="mod">
+            <span class="entry__name">Xaero`s MiniMap</span> <span class="entry__note">(Просвечивает игроков)</span>
+            <span class="entry__type"><span class="badge badge--mod">Модификация</span></span>
+          </div>
+          <div class="entry" data-name="Xanax" data-type="cheat">
+            <span class="entry__name">Xanax</span>
+            <span class="entry__type"><span class="badge badge--cheat">Чит-клиент</span></span>
+          </div>
+          <div class="entry" data-name="X_Mouse_button" data-type="other">
+            <span class="entry__name">X_Mouse_button</span> <span class="entry__note">Программа для настройки мышки, в том числе дабл и так далее</span>
+            <span class="entry__type"><span class="badge badge--other">Описание</span></span>
+          </div>
+          <div class="entry" data-name="Xray" data-type="mod">
+            <span class="entry__name">Xray</span>
+            <span class="entry__type"><span class="badge badge--mod">Модификация</span></span>
+          </div>
+          <div class="entry" data-name="Zamorozka" data-type="other">
+            <span class="entry__name">Zamorozka</span> <span class="entry__note">Чит-клиент моды/программы, только самые популярные читы.</span>
+            <span class="entry__type"><span class="badge badge--other">Описание</span></span>
+          </div>
+          <div class="entry" data-name="кликов. При обнаружении" data-type="other">
+            <span class="entry__name">кликов. При обнаружении</span> <span class="entry__note">банить, проверять что в ней не нужно.</span>
+            <span class="entry__type"><span class="badge badge--other">Описание</span></span>
+          </div>
+        </div>
+        <div class="dict__empty" id="cheatEmpty">Ничего не найдено. Проверьте название или сбросьте фильтр.</div>
+      </div>
+      <aside class="callout callout--ok reveal"><span class="callout__label">Исключение</span>
+        <p>SearchIndexer — за него не баним.</p>
+      </aside>
+    </section>
+
+    <div class="part-divider" data-part-anchor="part2" id="part2">
+      <span class="part-divider__label">Продолжение</span>
+      <h2>ЧАСТЬ 2</h2>
+      <p>Углублённая проверка: память процессов, USN-журнал, реестр, BAM и макросы периферии.
+      Требуется после сдачи экзамена на 2-й уровень.</p>
+    </div>
+
+    <header class="hero">
+      <div class="hero__inner">
+        <div class="hero__part"><span class="dot"></span>Часть 2 · 2 LVL</div>
+        <h1>Windows SS Guide<br><span class="outline">for APvPClub</span> <span class="accent">2 LVL</span></h1>
+        <div class="hero__lvl">Углублённая проверка · <b>System Informer · журналы · железо</b></div>
+        <p class="hero__lead">Вы обязаны использовать данный гайд для проверок, так как в нём собрана вся нужная и полезная информация, которая может помочь вам найти стороннее ПО у игрока во время ScreenShare.</p>
+        <p class="hero__lead" style="margin-top:18px;font-size:15px;color:var(--text-mute)">Для более быстрого перемещения по данному документу, можно использовать специальную секцию, которая находится слева в углу.</p>
+        <div class="hero__meta">
+          <span class="chip"><b>14</b> правил</span>
+          <span class="chip"><b>15</b> разделов</span>
+          <span class="chip"><b>System Informer</b></span>
+          <span class="chip"><b>Journal Trace</b></span>
+          <span class="chip"><b>BAM · Prefetch</b></span>
+        </div>
+      </div>
+      <div class="hero__hint"><span class="line"></span>Листайте вниз</div>
+    </header>
+
+    <section class="section reveal" id="p2-intro" data-part="2" aria-labelledby="p2-intro-t">
+      <div class="section__kicker">Основы</div>
+      <h2 class="title" id="p2-intro-t"><span class="section__num">01</span>Вступление</h2>
+      <p class="">Гайд, созданный для более углубленного изучения и приобретения навыков в проведении SS(ScreenShare) Проверок. После тщательного изучения данного гайда, вы сможете испытать себя в экзамене на 2-ой уровень проверяющего.</p>
+      <h3>Условия при вызове на проверку</h3>
+      <div class="step-label">I</div>
+      <p class="">Первым делом нужно убедиться, что человек не находится афк, вам необходимо записать активность игрока на видео, предварительно зайдя к нему в игру произведя некоторые махинации: 1) <code>/goto</code> &lt;никнейм игрока&gt; или 2)<code>/find</code> &lt;никнейм игрока&gt;, а после <code>/server</code> &lt;айди сервера, например: BW-C1&gt;.</p>
+      <div class="step-label">II</div>
+      <p class="">Если режим не позволяет телепортироваться, к примеру: FastBridge, BuildFFA, то данном случае нам нужно вызывать игрока по активности в чате (либо ждём сообщения от игрока, либо проверяющий сам напишет с дизгайсом (<code>/nick</code>) сообщения подозреваемому, если подозреваемый ответил - вызываете).</p>
+      <div class="step-label">III</div>
+      <p class="">Если режим не позволяет телепортироваться, к примеру: FastBridge, BuildFFA, то не всегда нужно смотреть активность в чате. Если игрок ваш сосед на FastBridge или стоит на спавне BuildFFA, то можно просто записать его взаимодействия с игрой. Также, если вы не хотите доказывать что игрок не афк с помощью активности в чате, то вы можете искать его на режиме, чтобы заснять его взаимодействия с игрой, только учтите, что данные действия более долгие, чем показать активность в чате.</p>
+      <aside class="callout callout--info reveal"><span class="callout__label">Отличие от 1 LVL</span>
+        <p>Условия и правила те же, но на 2 уровне вы проверяете глубже: память процессов, журналы USN, реестр и BAM — а не только папки и Prefetch.</p>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="p2-rules" data-part="2" aria-labelledby="p2-rules-t">
+      <div class="section__kicker">Дисциплина</div>
+      <h2 class="title" id="p2-rules-t"><span class="section__num">02</span>Правила для проведения проверки</h2>
+      <div class="rules" data-stagger>
+        <div class="rule reveal"><span class="rule__n">01</span><div class="rule__t">Каждый проверяющий обязан вести запись с самого начала проведения проверки и вплоть до выхода с AnyDesk/RuDeskTop.</div></div>
+        <div class="rule reveal"><span class="rule__n">02</span><div class="rule__t">Если после скачивания AnyDesk у игрока обнаруживаются проблемы с программой, то необходимо выдать новые 5 минут на скачивание RuDeskTop, предварительно уточнив у игрока его страну проживания.</div></div>
+        <div class="rule reveal"><span class="rule__n">03</span><div class="rule__t">Проверяющему категорически запрещено просматривать личные переписки/приложения/файлы с конфиденциальной информацией и т.д. В этот список попадает, но не ограничивается: Telegram, VKонтакте, и другие социальные сети игрока.</div></div>
+        <div class="rule reveal"><span class="rule__n">04</span><div class="rule__t">Игрок имеет право записывать проверку. Вы же в свою очередь не имеете права ее завершать и блокировать игрока за это.</div></div>
+        <div class="rule reveal"><span class="rule__n">05</span><div class="rule__t">Запрещено вызывать игроков с рангом “YouTube” во время проведения прямой трансляции. Проверка может проводиться только после завершения.</div></div>
+        <div class="rule reveal"><span class="rule__n">06</span><div class="rule__t">Во время проверки игроку запрещено находиться в Discord/Telegram с включенной демонстрацией экрана. В этом случае вы обязаны отключить демонстрацию экрана и продолжить проверку.</div></div>
+        <div class="rule reveal"><span class="rule__n">07</span><div class="rule__t">Во время проверки вы обязательно должны убедиться, что игрок не стоит АФК(в этом случае проверку нельзя проводить).</div></div>
+        <div class="rule reveal"><span class="rule__n">08</span><div class="rule__t">Если игрок не отвечает вам в течении 2-х минут, то вы обязаны кикнуть его с сервера следующим сообщением (обязательно делайте это, т.к у игрока может быть отключен чат):<div class="rule__code"><code>/kick [nick] Вы вызваны на проверку. Напишите в дс - [ваш дс]. У вас 3 минуты.</code></div></div></div>
+        <div class="rule reveal"><span class="rule__n">09</span><div class="rule__t">Если вы нашли постороннее ПО, запущенное менее или ровно 8 дней назад - бан по 3.1.1 (обнаружено ПО).</div></div>
+        <div class="rule reveal"><span class="rule__n">10</span><div class="rule__t">Если у игрока есть проблемы со скачиванием Anydesk, вы должны и обязаны предоставить ему альтернативные варианты – программы или RudeskTop.</div></div>
+        <div class="rule reveal"><span class="rule__n">11</span><div class="rule__t">Если игрок купил разбан аккаунта, то возможность вызвать его на SS будет только через 8 дней.</div></div>
+        <div class="rule reveal"><span class="rule__n">12</span><div class="rule__t">Если на игрока, купившего разбан, приходят жалобы от других игроков или античита, проведение проверки будет доступно строго после 3х дней с момента покупки.</div></div>
+        <div class="rule reveal"><span class="rule__n">13</span><div class="rule__t">Все программы с этого гайда вы должны использовать на проверке. исключение: System Informer.Если после просмотра ваших проверок у вас будет не использовано какое-либо кол-во программ, то мы имеем полное право выдать вам предупреждение.</div></div>
+        <div class="rule reveal"><span class="rule__n">14</span><div class="rule__t">После успешной сдачи экзамена на 2-ой уровень проверяющего вы также обязаны использовать не только старые программы, но и новые.</div></div>
+      </div>
+      <aside class="callout callout--danger reveal"><span class="callout__label">Помните</span>
+        <p>С 2 уровня требования выше: помимо старых программ вы обязаны использовать новые — System Informer, Journal Trace, PathsParser и остальные инструменты из этого гайда.</p>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="p2-si" data-part="2" aria-labelledby="p2-si-t">
+      <div class="section__kicker">Инструмент №1</div>
+      <h2 class="title" id="p2-si-t"><span class="section__num">03</span>System Informer</h2>
+      <p class="">Запускаем System Informer от имени Администратора, затем в поиск пишем csrss, чтобы мы смогли проверить этот процесс, нужно зайти в options и включаем Kernel-Mode Driver</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · поиск csrss">
+          <img src="assets/img/p2b_014.png" alt="System Informer · поиск csrss" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">35</span>System Informer · поиск csrss</figcaption>
+      </figure>
+      <aside class="callout callout--info reveal"><span class="callout__label">Если видите такую ошибку</span>
+        <p>Если вы видите такую ошибку то нужно обновить System Informer до Canary-версии через Help -Check for updates - Canary</p>
+      </aside>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · ошибка доступа к csrss">
+          <img src="assets/img/p2b_019.png" alt="System Informer · ошибка доступа к csrss" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">36</span>System Informer · ошибка доступа к csrss</figcaption>
+      </figure>
+      <div class="shots shots--2">
+        <figure class="shot reveal">
+          <button class="frame" type="button" aria-label="Открыть изображение: Help → Check for updates">
+            <img src="assets/img/p2b_020.png" alt="Help → Check for updates" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="fig-n">37</span>Help → Check for updates</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <button class="frame" type="button" aria-label="Открыть изображение: Выбор Canary-канала">
+            <img src="assets/img/p2b_021.png" alt="Выбор Canary-канала" loading="lazy" decoding="async">
+          </button>
+          <figcaption><span class="fig-n">38</span>Выбор Canary-канала</figcaption>
+        </figure>
+      </div>
+      <aside class="callout callout--danger reveal"><span class="callout__label">Важно</span>
+        <p>!! если после обновления Вы видите, что процессы csrss<code>.exe</code> выделены чёрным цветом, то их анализ невозможен.!!</p>
+      </aside>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · процесс недоступен">
+          <img src="assets/img/p2b_024.png" alt="System Informer · процесс недоступен" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">39</span>System Informer · процесс недоступен</figcaption>
+      </figure>
+      <p class="">Если процесс не заблокирован, то проверяем его. ПКМ -Properties - Memory - Options - Убираем галочки с “Hide free pages” и “Hide reserved pages” - Strings - ставим цифру 5 и все галочки и жмем “ОК”. После скана нажимаем на Filter -&gt; contains (case - insensitive), затем пишем:\, после того как просканит пишем снова нажимаем Filter -&gt; contains (case - insensitive) и пишем<code>.dll</code>. После скана мы нажимаем на save, называем файл paths и отправляем на диск C. Скрин ниже.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: System Informer · Memory → Options → Strings">
+          <img src="assets/img/p2b_025.png" alt="System Informer · Memory → Options → Strings" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">40</span>System Informer · Memory → Options → Strings</figcaption>
+      </figure>
+      <p class="">После этого дампим в pathsparser. Теперь ищем explorer в поиске System Informer, затем ПКМ - Properties - Memory - Options - Убираем галочки с “Hide free pages” и “Hide reserved pages” - Strings - ставим цифру 5 и все галочки и жмем “ОК”. После скана нажимаем на Filter - Regex (case -insensitive), затем вводим весь этот скрипт ^[A-Za-z]:\\(?:[^\\]+\\)*[^\\]+\.(?!exe$|jar$|dll$)[A-Za-z0-9]{1,4}$ выбираем y;n;y;n (PathsParser), он проверяет все файлы кроме<code>.exe</code>,<code>.jar</code>,<code>.dll</code>. Сохраняете на диск C с названием Paths и проверяете через пач парсер. Если нашли что-то подозрительное, то кидаете на вирустотал и проверяете старые названия файлов. _____________________________________________________________________ Также, после проверки верхнего шаблона нужно проверить ещё и этот шаблон: ^[A-Za-z]:\\(?:[\w\-]+\\)*\w+\.\w+$ выбираем y;n;y;y (PathsParser), потом сохраняем на диск С с названием paths и проверяем. ________________________________________________________________________ Также дампим процесс: DcomLaunch, Делаем тоже самое, что и со старыми процессами, пишем цифру 5 и ставим все галочки, затем выбираем Filter -&gt; contains (case -insensitive) и дампим на -jar,<code>.jar</code> Нам показывает jar-файлы, которые были запущены вручную (например: doomsday) Если видим там джарки то обязательно пробуем самим их запустить. ________________________________________________________________________ Для Поиска<code>.jar</code> читов которые запускаются через ЛКМ, можно также использовать System Informer. В поиске процессов пишем dcom, выбираем самый большой по MB, ПКМ - Properties - Memory - Options</p>
+      <p class="">Убираем галочки с “Hide free pages” и “Hide reserved pages” - Strings -ставим цифру 4 и все галочки и жмем “ОК” Filter -&gt; contains (case -insensitive) и дампим на<code>.jar</code>, если что-то нашли (путь, странное название, ищем файл в everything)</p>
+    </section>
+
+    <section class="section reveal" id="p2-paths" data-part="2" aria-labelledby="p2-paths-t">
+      <div class="section__kicker">Анализ дампов</div>
+      <h2 class="title" id="p2-paths-t"><span class="section__num">04</span>PathsParser</h2>
+      <p class="">Программа которая анализирует результат с System Informer</p>
+      <p class="">С System Informer вы должны сохранить результаты и назвать их paths<code>.txt</code></p>
+      <p class="">После этого вы должны создать папку и туда положить PathsParser и paths<code>.txt</code> в одной папке. Если у вас ошибка то положите paths<code>.txt</code> на диск C:</p>
+      <p class="">Потом вы запускаете программу и пишите:</p>
+      <div class="code-wrap"><pre class="code"><code>1. y
+2. n
+3. y
+4. n</code></pre></div>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: PathsParser · ответы в консоли">
+          <img src="assets/img/p2b_030.png" alt="PathsParser · ответы в консоли" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">41</span>PathsParser · ответы в консоли</figcaption>
+      </figure>
+      <p class="">После этого выдаст вам результат в консоль. Там будут такие же флаги как и в BamParser, если видите подозрительные файлы то обязательно нужно проверить.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: PathsParser · результат с флагами">
+          <img src="assets/img/p2b_031.png" alt="PathsParser · результат с флагами" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">42</span>PathsParser · результат с флагами</figcaption>
+      </figure>
+      <p class="">Такие файлы нужно проверять через VirusTotal.</p>
+    </section>
+
+    <section class="section reveal" id="p2-journal" data-part="2" aria-labelledby="p2-journal-t">
+      <div class="section__kicker">USN-журнал</div>
+      <h2 class="title" id="p2-journal-t"><span class="section__num">05</span>Journal Trace</h2>
+      <p class="">Journal Trace - аналог echo-tool, только он чуть сложнее, но свою сложность он оправдывает более мощным функционалом. Справка по графе Reason:</p>
+      <ul class="list list--dash">
+        <li>“File create” - файл был создан</li>
+        <li>“File delete” - файл был удалён или перезаписан</li>
+        <li>“Rename old name” - старое имя или путь к файлу</li>
+        <li>“Rename new name” - новое имя или путь к файлу</li>
+      </ul>
+      <p class="">Открываем программу, жмём “Drive” → “Select” → выбираем тот диск, на котором находится папка майнкрафта → “Select” → “Drive” → “Scan”. Примечание: JournalTrace нужно открывать с рабочего стола, иначе он будет работать некорректно.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Journal Trace · выбор диска и сканирование">
+          <img src="assets/img/p2b_035.png" alt="Journal Trace · выбор диска и сканирование" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">43</span>Journal Trace · выбор диска и сканирование</figcaption>
+      </figure>
+      <p class="">Теперь клацаем “Layout” → “Data Grid”, сортируем по дате вниз (от новой к старой) и вводим туда эту строку для просмотра действий с папками в корне:</p>
+      <div class="code-wrap"><pre class="code"><code>directory::;name:.jar||.zip||.rar||.exe;name:!!.lnk</code></pre></div>
+      <p class="">Примечание: Когда вы смотрите этот шаблон, то проверяйте его на всех дисках.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Journal Trace · удаление и переименование файлов">
+          <img src="assets/img/p2b_038.png" alt="Journal Trace · удаление и переименование файлов" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">44</span>Journal Trace · удаление и переименование файлов</figcaption>
+      </figure>
+      <p class="">На скриншоте:</p>
+      <ul class="list list--dash">
+        <li>Файл “Архив WinRAR (1)<code>.rar</code>” был удалён.</li>
+        <li>Файл “a213ol29<code>.jar</code>” был переименован в “InvHud-1.20.1<code>.jar</code>”.</li>
+        <li>Файл “torohealth-1.12.2-11<code>.jar</code>” был удалён.</li>
+      </ul>
+      <p class="">Также нам нужно просканировать диск, на котором стоит система (по умолчанию - C:) и посмотреть действия в загрузках, на рабочем столе, а также просмотреть наличие чистки Prefetch. Вводим эту строку:</p>
+      <div class="code-wrap"><pre class="code"><code>directory:prefetch</code></pre></div>
+      <p class="">Если вы поняли аналог как работает directory, то можете делать свои директории.</p>
+      <h3>Замена файлов</h3>
+      <p class="">Иногда игроки вместо удаления чита могут заменить файл на другой с идентичным названием, но другим содержимым, выглядит это вот так:</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Journal Trace · замена файла">
+          <img src="assets/img/p2b_041.png" alt="Journal Trace · замена файла" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">45</span>Journal Trace · замена файла</figcaption>
+      </figure>
+      <p class="">Поступать при замене файлов нужно также, как и при чистке, т.е. замена каких-нибудь<code>.exe</code> \<code>.jar</code> (чаще всего именно они) после начала проверки - бан.</p>
+      <p class="">Если после вызова игрока вы заметили что в журнал тул есть лог удаления какого-нибудь файла, но в корзине дата изменения ДО вызова на проверку, то скорее всего человек удалил файл через (<code>Shift+delete</code>), то есть без корзины, то в таком случае нужно выдать бан. Не всегда файлы удаляет сам человек, иногда это делает система.</p>
+      <p class="">На скрине видно удаление<code>.jar</code> файла. Видно что файл был удалён самим человеком (Видно по пути и названию фай</p>
+    </section>
+
+    <section class="section reveal" id="p2-reg" data-part="2" aria-labelledby="p2-reg-t">
+      <div class="section__kicker">Реестр</div>
+      <h2 class="title" id="p2-reg-t"><span class="section__num">06</span>RegScanner</h2>
+      <p class="">RegScanner - это программа для просмотра и поиска записей реестра windows. Открываем программу, пишем в поле “Find String” dll, ставим галочку “Display only values with the following types:” над левым</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: RegScanner · поиск dll">
+          <img src="assets/img/p2b_046.png" alt="RegScanner · поиск dll" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">46</span>RegScanner · поиск dll</figcaption>
+      </figure>
+      <p class="">списком и выбираем там REG_BINARY, после чего в правом списке выбираем только “HKEY_CURRENT_USER” и нажимаем “Scan”.</p>
+      <p class="">Теперь нас интересуют 2 вида записей в реестре:</p>
+      <h4>Запись 1</h4>
+      <ul class="list list--dash">
+        <li>Registry Key — RecentDocs<code>.dll</code></li>
+        <li>Name — MRUListEx</li>
+        <li>Key Modified Time — дата &lt; 8 дней</li>
+      </ul>
+      <h4>Запись 2</h4>
+      <ul class="list list--dash">
+        <li>Registry Key — ComDlg32\OpenSavePidlMRU<code>.dll</code></li>
+        <li>Name — MRUListEx</li>
+        <li>Key Modified Time — дата &lt; 8 дней</li>
+      </ul>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: RegScanner · найденные записи">
+          <img src="assets/img/p2b_050.png" alt="RegScanner · найденные записи" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">47</span>RegScanner · найденные записи</figcaption>
+      </figure>
+      <p class="">Если что-то нашло за 8 дней, то открывайте LastActivityView и смотрите на действия игрока в этот момент - запускался ли какой-либо инжектор (System Informer, Process Hacker 2, Extreme Injector и т.д) незадолго до этой даты и в это время был запущен процесс игры - бан. В причине бана укажите “инжект dll”.</p>
+    </section>
+
+    <section class="section reveal" id="p2-sheet" data-part="2" aria-labelledby="p2-sheet-t">
+      <div class="section__kicker">Шпаргалка</div>
+      <h2 class="title" id="p2-sheet-t"><span class="section__num">07</span>System Informer / Process Hacker</h2>
+      <p class="">Быстрый справочник: что искать в каком процессе. Держите под рукой во время проверки.</p>
+      <div class="sheet" data-stagger>
+        <div class="sheet__row reveal"><div class="sheet__proc">csrss (Наибольшее кол-во МБ)(regex case constantive)</div><div class="sheet__desc">^(?!C:)[A-Z]:[\\](?!\+|(u){FFFF}|rkr)</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">csrss (Наименьшее кол-во MB) (contains case constantive)</div><div class="sheet__desc">:\<code>.exe</code> OR??\<code>.exe</code></div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">javaw.exe</div><div class="sheet__desc">find handles or dlls --&gt; enter mods\resourcepacks</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">explorer</div><div class="sheet__desc">file:/// --&gt;<code>.exe</code></div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">explorer</div><div class="sheet__desc">pcaclient (обычно не используется)</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">dnscache</div><div class="sheet__desc">дампим в нем все известные домены читов (.gg,.in,.xyz,.fun и др.)</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">DPS</div><div class="sheet__desc">contains (case-instantive) --&gt; \device\harddiskvolume (дампим это) | regex (case-instantive) --&gt; ^!![A-Z]((?!Exe).)*$</div></div>
+      </div>
+      <aside class="callout callout--ok reveal"><span class="callout__label">Удачных проверок!</span>
+        <p>Удачных проверок!</p>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="p2-mice" data-part="2" aria-labelledby="p2-mice-t">
+      <div class="section__kicker">Железо</div>
+      <h2 class="title" id="p2-mice-t"><span class="section__num">08</span>Проверка макросов на мышках</h2>
+      <p class="">Макрос в мышке — это тот же автокликер. Проверяем по производителю.</p>
+      <div class="sheet" data-stagger>
+        <div class="sheet__row reveal"><div class="sheet__proc">bloody7</div><div class="sheet__desc">галочка на Data Changed и пишем device<code>.log</code></div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">Corsair</div><div class="sheet__desc">C:\users\<code>%USERNAME%</code>\appdata\corsair\CUE --&gt; ищем Config.cuecfg; открываем его с помощью блокнота; <code>Ctrl + F</code>--&gt; RecMouseClicksEnable (если он присутствует в Config.cuecfg, то это макрос)</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">Glorious</div><div class="sheet__desc">пишем в Search Everything BYCOMBO-2 или ищем в <code>Win+R</code> --&gt; C:\users\<code>%username%</code>\appdata\BYCOMBO-2\ и далее смотрим модификации с папками</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">Logitech</div><div class="sheet__desc">открываем system informer (process hacker) и ищем lghub_agent. Фильтруем по --&gt; Durationms or IsDown. Если там можно увидеть IsDown: True, то это макрос и за это баним.</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">Razer</div><div class="sheet__desc"><code>Win+R</code> --&gt; C:\ProgramData\Razer\Synapse3\Log --&gt; открываем synapseservice<code>.log</code> и ищем в нем --&gt; turbo: true. Если эта строка там присутствует, то человек пользовался встроенным автокликером в мышку.ц</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">Steelseries</div><div class="sheet__desc">открываем System Informer, ищем Steelseries, оставляем мышку на процессе Steelseries’a, и ищем там эту строку (обычно она самая первая) --type=rendere --user. Если она там присутствует, дампаем {\&quot;delay\&quot;</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">Roccat</div><div class="sheet__desc">C:\Users\<code>%username%</code>\AppData\Roaming\ROCCAT\SWARM\macro &amp; C:\Users\<code>%username%</code>\AppData\Roaming\ROCCAT\SWARM\preset_macro [рекомендуется использовать оба варианта] смотрим на файлы с расширением<code>.dat</code> (macro_list<code>.dat</code> &amp; custom_macro_list<code>.dat</code>) и смотрим изменение даты у них.</div></div>
+        <div class="sheet__row reveal"><div class="sheet__proc">Ardor</div><div class="sheet__desc">в echo-journal в поиске пишем<code>.dct</code></div></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="p2-ahk" data-part="2" aria-labelledby="p2-ahk-t">
+      <div class="section__kicker">Скрипты</div>
+      <h2 class="title" id="p2-ahk-t"><span class="section__num">09</span>AutoHotKey Макросы</h2>
+      <p class="">Открываем systeminformer, пишем в поиске Pcasvc, дампаем по:\ -&gt; users -&gt;<code>.ahk</code> Там мы можем увидеть ахк и их пути, смотрим какие сеттинги в них установлены. (ищем то что относится к автокликеру)</p>
+    </section>
+
+    <section class="section reveal" id="p2-doom" data-part="2" aria-labelledby="p2-doom-t">
+      <div class="section__kicker">Клиент</div>
+      <h2 class="title" id="p2-doom-t"><span class="section__num">10</span>DoomsDay Method</h2>
+      <p class="">Четыре способа найти DoomsDay на компьютере игрока.</p>
+      <p class="">Первый способ: Заходим в everything, пишем 2mb..3mb и смотрим все джарники относящиеся к этому фильтру. (обычно именно такие размеры у думсдея)</p>
+      <p class="">Второй способ: Заходим в System informer, в поиске пишем DcomLaunch, дампим по -jar и нам показывает последние запуски.</p>
+      <p class="">Третий способ: Будем использовать программу WinPrefetchView, ищем там JAVAW.EXE (pf file) и смотрим какие джарники и их путь сейчас находятся в процессе майнкрафта. Четвертый способ: Всё в том же everything, пишем в поиск<code>.jar</code><code>.lnk</code>; Поможет нам это тем, что думсдей оставляет ярлыки при его запуске.</p>
+    </section>
+
+    <section class="section reveal" id="p2-every" data-part="2" aria-labelledby="p2-every-t">
+      <div class="section__kicker">Поиск</div>
+      <h2 class="title" id="p2-every-t"><span class="section__num">11</span>Search Everything</h2>
+      <p class="">Программа позволяет искать поиск по названию файла на всем пк, не исключая флешек (если они конечно воткнуты в системник). Удобно можно искать файлы которые вам нужны, используя метод поиска по весу (1мб-100мб), тип файла (<code>.jar</code>,<code>.exe</code>,<code>.dll</code>,<code>.bat</code> и др.) Начнем с того, что можно посмотреть, что человек перекидывал себе с телефона на пк (люди с высокими навыками байпасса часто используют данную фичу, т.к она не оставляет следов в папке Regedit). Для этого, заходим в Everything и пишем в поиске это --&gt; \AppData\Local\Microsoft\Windows\INetCache\IE; Отсортировать по дате изменения и просматриваем файлы. Далее, продолжим синтексом и размером (syntax and size) Чтобы синтаксировать (отфильтровать), приведу примеры: count:число &lt;-- показывает заданное количество результатов не превышая число которое вы написали size:число &lt;-- поиск по весу файлов, часто помогает с поиском Doomsday client. type:тип файла (jar exe bat dll and others) &lt;-- поиск по типу файлов Чтобы искать по весу, достаточно ввести данный вариант, как пример: size:2mb..3mb<code>.jar</code> Исходя из этой строки, Everything будет искать все файлы с форматом<code>.jar</code>, а также которые весят не меньше двух мегабайт, и не больше трех мегабайт.</p>
+      <div class="code-wrap"><pre class="code"><code>\AppData\Local\Microsoft\Windows\INetCache\IE</code></pre></div>
+      <h4>Синтаксис</h4>
+      <ul class="list list--dash">
+        <li>count:число — заданное количество результатов</li>
+        <li>size:число — поиск по весу файлов (часто помогает с Doomsday)</li>
+        <li>type:тип — поиск по типу файлов (jar, exe, bat, dll и другие)</li>
+      </ul>
+      <p class="">Чтобы искать по весу, достаточно ввести, например:</p>
+      <div class="code-wrap"><pre class="code"><code>size:2mb..3mb .jar</code></pre></div>
+      <p class="">Everything найдёт все<code>.jar</code> файлы весом от 2 до 3 МБ. Отсортировать по дате изменения и просмотреть — базовый сценарий проверки.</p>
+    </section>
+
+    <section class="section reveal" id="p2-mc" data-part="2" aria-labelledby="p2-mc-t">
+      <div class="section__kicker">Клиенты</div>
+      <h2 class="title" id="p2-mc-t"><span class="section__num">12</span>Minecraft Клиенты</h2>
+      <p class="">Бывает очень много разных лаунчеров с которых играют игроки, и даже играющие с обычного ванильного майнкрафта. Если подозреваемый играет с клиента куда можно закачать свои моды (legacy, feather, MultiMC, TLauncher, FLauncher и др.), то просматриваете папки mods, versions и по возможности логи, находя строки где написано какие моды были загружены при запуске. Если подозреваемый играет с лаунчера где уже есть встроенные моды (badlion, lunar, CMClient и др.), то можете просмотреть что заинжекчено в саму игру, к примеру, через winprefetchview. Находите JAWAW.EXE, смотрите что за файлы в нем были загружены, находите подозрительный трейс, проверяете что за файл, если чит, следовательно, бан.</p>
+      <ul class="list list--dash">
+        <li>legacy, feather, MultiMC, TLauncher, FLauncher — смотрим папки mods, versions и логи</li>
+        <li>badlion, lunar, CMClient — смотрим, что заинжекчено в саму игру (WinPrefetchView → JAVAW.EXE)</li>
+      </ul>
+    </section>
+
+    <section class="section reveal" id="p2-last" data-part="2" aria-labelledby="p2-last-t">
+      <div class="section__kicker">Prefetch</div>
+      <h2 class="title" id="p2-last-t"><span class="section__num">13</span>LastActivity &amp; WinPrefetch</h2>
+      <p class="">Программы позволяют детальнее просмотреть запущенные программы которые оставили свой след в Prefetch. (Важно, если Prefetch у подозреваемого выключен, нет никакого смысла проверять эти программы, т.к они действуют по файлам Prefetch.)</p>
+      <p class="">Эти программы не сильно отличаются, но все таки WinPrefetchView как по мне, лучше, т.к можно посмотреть что именно в том или ином процессе было задействовано внутри. (как та же javaw<code>.exe</code> с заинжекченным к примеру<code>.jar</code> читом)</p>
+      <aside class="callout callout--danger reveal"><span class="callout__label">Важно</span>
+        <p>Если Prefetch у подозреваемого выключен — проверять эти программы нет смысла, они работают по файлам Prefetch.</p>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="p2-jar" data-part="2" aria-labelledby="p2-jar-t">
+      <div class="section__kicker">JAR</div>
+      <h2 class="title" id="p2-jar-t"><span class="section__num">14</span>JAR</h2>
+      <p class="">Автоматизирует анализ модов для Minecraft. Он сравнивает<code>.jar</code> файлов с базой данных Modrinth, выполняет поиск распространённых чит-строк и анализирует Zone.Identifier, чтобы определить источник загрузки.Открываем CMD через админа, и вписываем эту команду:</p>
+      <div class="code-wrap"><pre class="code"><code>powershell Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass &amp;&amp; \
+powershell Invoke-Expression (Invoke-RestMethod https://raw.githubusercontent.com/HadronCollision/PowershellScripts/refs/heads/main/HabibiModAnalyzer.ps1)</code></pre></div>
+      <aside class="callout callout--info reveal"><span class="callout__label">Что делает скрипт</span>
+        <p>Сравнивает<code>.jar</code> с базой Modrinth, ищет распространённые чит-строки и анализирует Zone.Identifier, чтобы определить источник загрузки.</p>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="p2-bam" data-part="2" aria-labelledby="p2-bam-t">
+      <div class="section__kicker">BAM</div>
+      <h2 class="title" id="p2-bam-t"><span class="section__num">15</span>BAM</h2>
+      <p class="">BAM - служба Windows, которая очень сильно помогает при проверке. Чтобы её просмотреть, скачиваем программу BAMParser (<a href="https://github.com/spokwn/BAM-parser/releases/tag/v1.2.9" target="_blank" rel="noopener noreferrer">https://github.com/spokwn/BAM-parser/releases/tag/v1.2.9</a>) открываем и просматриваем все запуски. Если же программу никак не получается открыть, скачать, то воспользуемся альтернативным методом --&gt; открываем CMD через админа, и вписываем эту команду:</p>
+      <div class="code-wrap"><pre class="code"><code>powershell Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass &amp;&amp; \
+powershell Invoke-Expression (Invoke-RestMethod https://raw.githubusercontent.com/PureIntent/ScreenSha re/main/RedLotusBam.ps1)</code></pre></div>
+      <p class="">Проворачиваем те же самые действия, только отсортировать по дате запуска и готово</p>
+      <aside class="callout callout--ok reveal"><span class="callout__label">Альтернатива</span>
+        <p>Если BAMParser не открывается или не скачивается — используйте PowerShell-скрипт выше и отсортируйте результат по дате запуска.</p>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="p2-svc" data-part="2" aria-labelledby="p2-svc-t">
+      <div class="section__kicker">Службы</div>
+      <h2 class="title" id="p2-svc-t"><span class="section__num">16</span>Службы Windows</h2>
+      <p class="">Проверка включенных или выключенных служб windows.</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Службы Windows · список">
+          <img src="assets/img/p2b_064.png" alt="Службы Windows · список" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">48</span>Службы Windows · список</figcaption>
+      </figure>
+      <p class="">Запускаем Windows PowerShell от имени администратора и пишем команду:</p>
+      <div class="code-wrap"><pre class="code"><code>irm https://raw.githubusercontent.com/ScreenShareITA/ScreenShare/refs/heads/main/SSITAProcessInfo.ps1 | iex</code></pre></div>
+    </section>
+
+    <section class="section reveal" id="p2-dll" data-part="2" aria-labelledby="p2-dll-t">
+      <div class="section__kicker">DLL</div>
+      <h2 class="title" id="p2-dll-t"><span class="section__num">17</span>Поиск DLL</h2>
+      <h4>1-й способ</h4>
+      <p class="">Открываем regedit (win+r), далее вводим эту команду</p>
+      <div class="code-wrap"><pre class="code"><code>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32\OpenSavePidlMRU</code></pre></div>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Regedit · экспорт ветки">
+          <img src="assets/img/p2b_068.png" alt="Regedit · экспорт ветки" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">49</span>Regedit · экспорт ветки</figcaption>
+      </figure>
+      <p class="">Нажимаете по dll пкм *Экспортировать*, выбираете рабочий стол, файл называете TeccDLL выбираете тип файла txt</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Редактор реестра · экспорт в txt">
+          <img src="assets/img/p2b_071.png" alt="Редактор реестра · экспорт в txt" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">50</span>Редактор реестра · экспорт в txt</figcaption>
+      </figure>
+      <p class="">Затем на рабочем столе открываете его, если видите какие-либо названия, то скорее всего это строение ПО</p>
+      <figure class="shot reveal ">
+        <button class="frame" type="button" aria-label="Открыть изображение: Экспортированный файл · список DLL">
+          <img src="assets/img/p2b_074.png" alt="Экспортированный файл · список DLL" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="fig-n">51</span>Экспортированный файл · список DLL</figcaption>
+      </figure>
+      <h4>2-й способ</h4>
+      <p class="">2) Способ: Открываете Last Activity, нажимаете View, ставите первые 3 галочки и в появившейся строке вводите<code>.dll</code>. Ищите файлы<code>.dll</code>, у которых нет пути &quot;More Information&quot;. Также обратите внимание на путь: легитные файлы находятся в System32. Если нашли какой-либо файл, проверьте его на VirusTotal.</p>
+      <aside class="callout callout--ok reveal"><span class="callout__label">Конец</span>
+        <p>Конец.</p>
+        <p>Все совпадения проверяйте на VirusTotal. Сомневаетесь — уточните у ГП или ЗГП.</p>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      <span>Windows SS Guide · APvPClub</span>
+      <span>1 LVL + 2 LVL · 51 скриншотов</span>
+    </footer>
+    </div>
+  </main>
+</div>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+  <button class="lb__btn" id="lbClose" type="button" aria-label="Закрыть">×</button>
+  <button class="lb__nav prev" id="lbPrev" type="button" aria-label="Предыдущее">‹</button>
+  <button class="lb__nav next" id="lbNext" type="button" aria-label="Следующее">›</button>
+  <div class="lb__stage">
+    <img class="lb__img" id="lbImg" alt="">
+    <div class="lb__bar">
+      <span class="lb__caption" id="lbCaption"></span>
+      <span id="lbIndex">01 / 01</span>
+    </div>
+  </div>
+</div>
+
+<button class="totop" id="totop" type="button" aria-label="Наверх">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
