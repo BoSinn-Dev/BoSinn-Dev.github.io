@@ -1,136 +1,1276 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Резюме - Разработчик</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гаврилов Дмитрий Евгеньевич — Portfolio</title>
+  <style>
+    :root {
+      --bg:#080a18; --panel:rgba(19,23,49,.88); --border:rgba(111,91,255,.30);
+      --text:#f1f0ff; --muted:#9ba2c4; --purple:#9560ff; --blue:#367dff;
+      /* ВОЗВРАЩАЕМ БАЗОВЫЕ ПЕРЕМЕННЫЕ */
+      --accent:#9560ff; --accent-2:#367dff; --surface-2:#131731; --star-color:#9b70ff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;min-height:100vh;color:var(--text);
+      background:radial-gradient(ellipse at 18% 26%,rgba(102,48,210,.20),transparent 34%),
+                 radial-gradient(ellipse at 80% 60%,rgba(34,76,190,.12),transparent 38%),var(--bg);
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden
+    }
+    #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+    .container{width:min(1180px,calc(100% - 48px));margin:auto}
+    
+    /* Language Switcher */
+    .lang-switch {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 5px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      backdrop-filter: blur(10px);
+    }
+    .lang-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: .2s;
+      font-family: inherit;
+    }
+    .lang-btn:hover { color: white; }
+    .lang-btn.active {
+      background: linear-gradient(110deg, #8050ed, #347cf5);
+      color: white;
+    }
+
+    header{padding:58px 0 36px}
+    h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:.99;letter-spacing:-2px;margin:0 0 24px;font-weight:850}
+    .gradient{background:linear-gradient(100deg,#55a4ff,#a36aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .meta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;color:#c3c8e6;margin-bottom:30px}
+    .meta a{color:#c3c8e6;text-decoration:none}.meta a:hover{color:white}
+    .actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn,nav a{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;color:var(--text);
+      text-decoration:none;border:1px solid var(--border);border-radius:13px;padding:13px 20px;
+      background:rgba(18,22,48,.75);transition:.2s ease;font-weight:650
+    }
+    .btn.primary{border:0;background:linear-gradient(110deg,#8c4df5,#347cf5);box-shadow:0 8px 28px rgba(90,75,255,.22)}
+    .btn:hover,nav a:hover{transform:translateY(-3px);border-color:#8d70ff}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 34px}
+    .stat{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:24px;text-align:center}
+    .stat strong{display:block;font-size:2rem;color:#a16aff;margin-bottom:5px}
+    .stat span{color:var(--muted);font-size:.92rem}
+    nav{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 20px;border-bottom:1px solid var(--border)}
+    nav a{padding:11px 16px;color:var(--muted);font-size:.92rem}
+    nav a.active{color:white;background:linear-gradient(110deg,#8050ed,#347cf5)}
+    section{padding:34px 0 8px;scroll-margin-top:18px}
+    section h2{font-size:1.8rem;margin:0 0 8px}
+    .section-lead{color:var(--muted);margin:0 0 25px;line-height:1.65}
+    .skills-grid,.info-grid,.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .skill-card,.info-card{
+      position:relative;background:var(--panel);border:1px solid var(--border);border-radius:19px;
+      padding:24px;backdrop-filter:blur(10px);transition:transform .22s,border-color .22s,box-shadow .22s
+    }
+    .skill-card{text-align:center;min-height:150px;cursor:default}
+    .skill-card:hover,.skill-card:focus,.info-card:hover{transform:translateY(-5px);border-color:#8265ff;box-shadow:0 12px 35px rgba(76,55,180,.16);outline:none}
+    .skill-icon{font-size:2.2rem;margin-bottom:8px}
+    .skill-card h3,.info-card h3{margin:0 0 7px;font-size:1.08rem}
+    .skill-card p,.info-card p{margin:0;color:var(--muted);line-height:1.65;font-size:.94rem}
+    .hint{
+      display:none;position:absolute;z-index:5;left:50%;bottom:calc(100% - 4px);transform:translateX(-50%);
+      width:max-content;max-width:min(310px,85vw);padding:10px 14px;border-radius:10px;
+      background:#22264a;border:1px solid #8067ff;color:#f5f2ff;font-size:.85rem;
+      box-shadow:0 8px 28px #0008
+    }
+    .skill-card:hover .hint,.skill-card:focus .hint{display:block}
+    .info-card{min-height:165px}.info-card .emoji{font-size:1.8rem;margin-bottom:12px}
+    .project-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+    .project-card p{color:var(--muted);line-height:1.6}
+    .github-link{color:#b7a1ff;text-decoration:none}.github-link:hover{text-decoration:underline}
+
+    .project-category-card {
+      width:100%; display:flex; align-items:center; gap:18px; text-align:left;
+      padding:24px; border:1px solid var(--border); border-radius:18px;
+      background:var(--panel); color:var(--text); cursor:pointer;
+      transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+      font:inherit;
+    }
+    .project-category-card:hover,.project-category-card[aria-expanded="true"] {
+      transform:translateY(-3px);border-color:#8265ff;
+      box-shadow:0 12px 35px rgba(76,55,180,.16);
+    }
+    .category-icon {font-size:2rem}
+    .category-copy {display:flex;flex-direction:column;gap:7px;flex:1}
+    .category-copy strong {font-size:1.08rem}
+    .category-copy span {color:var(--muted);line-height:1.5;font-size:.94rem}
+    .category-arrow {font-size:1.5rem;color:#a98aff;transition:transform .2s}
+
+    .projects-overlay{
+      position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;
+      opacity:0;visibility:hidden;pointer-events:none;
+      transition:opacity .32s ease,visibility 0s linear .36s;
+    }
+    .projects-overlay.is-open{
+      opacity:1;visibility:visible;pointer-events:auto;
+      transition:opacity .32s ease,visibility 0s;
+    }
+    .projects-backdrop{
+      position:absolute;inset:0;background:rgba(4,6,18,.72);
+      backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);
+      transition:backdrop-filter .42s ease, -webkit-backdrop-filter .42s ease, background .32s ease;
+    }
+    .projects-overlay.is-open .projects-backdrop{
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      background:rgba(4,6,18,.76);
+    }
+    .projects-window{
+      position:relative;z-index:1;display:grid;grid-template-columns:290px minmax(0,1fr);
+      width:min(900px,100%);min-height:440px;max-height:min(650px,88vh);overflow:hidden;
+      border:1px solid rgba(126,100,255,.38);border-radius:20px;background:#0e1124;
+      box-shadow:0 28px 90px rgba(0,0,0,.55);
+      opacity:0;transform:translateY(22px) scale(.965);
+      transition:opacity .34s ease,transform .42s cubic-bezier(.2,.85,.25,1);
+    }
+    .projects-overlay.is-open .projects-window{opacity:1;transform:translateY(0) scale(1)}
+    .projects-sidebar{transition:transform .42s cubic-bezier(.2,.85,.25,1);transform:translateX(-12px)}
+    .projects-overlay.is-open .projects-sidebar{transform:translateX(0)}
+    .project-detail-pane{transition:opacity .38s ease .06s,transform .42s cubic-bezier(.2,.85,.25,1) .04s;opacity:0;transform:translateX(10px)}
+    .projects-overlay.is-open .project-detail-pane{opacity:1;transform:translateX(0)}
+    .projects-close{position:absolute;right:17px;top:12px;z-index:3;border:0;background:transparent;color:#b9b6d8;font-size:30px;line-height:1;cursor:pointer}
+    .projects-close:hover{color:#fff}
+    .projects-sidebar{padding:30px 14px;background:rgba(17,20,42,.96);border-right:1px solid rgba(126,100,255,.2)}
+    .sidebar-heading{padding:0 12px 18px;color:#777eaa;font-size:.72rem;font-weight:750;letter-spacing:1.7px}
+    .project-list-item{width:100%;display:flex;align-items:flex-start;gap:12px;padding:14px 12px;margin:0 0 6px;border:0;border-left:2px solid transparent;border-radius:8px;background:transparent;color:#aeb4d0;text-align:left;font:inherit;font-size:.9rem;line-height:1.45;cursor:pointer;transition:.18s}
+    .project-list-item:hover{background:rgba(125,99,255,.09);color:#fff}
+    .project-list-item.is-selected{background:rgba(127,75,255,.13);border-left-color:#9b68ff;color:#fff}
+    .project-number{flex:0 0 auto;color:#9b73ff;font-size:.74rem;font-weight:750;padding-top:2px}
+    .project-detail-pane{padding:68px 54px 48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .detail-eyebrow{color:#9b73ff;font-size:.72rem;font-weight:750;letter-spacing:1.8px;margin-bottom:18px}
+    .project-detail-pane h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15;margin:0 0 18px;max-width:620px}
+    .project-detail-pane p{color:#aeb4d0;font-size:1rem;line-height:1.8;margin:0 0 28px;max-width:620px}
+    .project-open-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:0;border-radius:10px;background:linear-gradient(110deg,#8050ed,#347cf5);color:white;text-decoration:none;font-weight:700;transition:transform .2s,filter .2s}
+    .project-open-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+
+    .minecraft-jar-list{display:grid;gap:10px;width:100%;max-width:620px}
+    .minecraft-jar-link{display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:13px 15px;border:1px solid rgba(126,100,255,.25);border-radius:11px;
+      background:rgba(125,99,255,.07);color:#e9e6ff;text-decoration:none;font-size:.9rem;
+      transition:transform .18s,border-color .18s,background .18s}
+    .minecraft-jar-link:hover{transform:translateY(-2px);border-color:#9876ff;background:rgba(125,99,255,.14)}
+    .minecraft-jar-link span:first-child{overflow-wrap:anywhere}
+    .minecraft-jar-link span:last-child{flex:0 0 auto;color:#a98aff;font-weight:700}
+    .minecraft-bundle-button{width:100%;display:flex;align-items:center;gap:12px;padding:14px 12px;
+      margin:0 0 6px;border:0;border-left:2px solid transparent;border-radius:8px;
+      background:transparent;color:#aeb4d0;text-align:left;font:inherit;font-size:.9rem;cursor:pointer;transition:.18s}
+    .minecraft-bundle-button:hover{background:rgba(125,99,255,.09);color:#fff}
+    .minecraft-bundle-button.is-selected{background:rgba(127,75,255,.13);border-left-color:#9b68ff;color:#fff}
+    .minecraft-bundle-button small{margin-left:auto;color:#8f96b8;white-space:nowrap}
+
+    .telegram-bot-list{display:grid;gap:10px;width:100%;max-width:620px}
+    .telegram-bot-card{display:flex;align-items:flex-start;gap:14px;padding:16px;border:1px solid rgba(126,100,255,.25);
+      border-radius:12px;background:rgba(125,99,255,.07);cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+    .telegram-bot-card:hover{transform:translateY(-2px);border-color:#9876ff;background:rgba(125,99,255,.14)}
+    .telegram-bot-card.is-selected{border-color:#9b68ff;background:rgba(127,75,255,.13)}
+    .telegram-bot-icon{font-size:1.8rem;flex:0 0 auto}
+    .telegram-bot-copy{display:flex;flex-direction:column;gap:5px;flex:1}
+    .telegram-bot-copy strong{font-size:1rem}
+    .telegram-bot-copy span{color:var(--muted);font-size:.88rem;line-height:1.5}
+    .telegram-detail-pane{padding:30px 54px 48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;overflow-y:auto}
+    .telegram-detail-pane h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15;margin:0 0 16px}
+    .telegram-detail-pane p{color:#aeb4d0;font-size:1rem;line-height:1.8;margin:0 0 24px}
+    .telegram-screenshot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;width:100%}
+    .telegram-screenshot{width:100%;border-radius:10px;border:1px solid rgba(126,100,255,.3);object-fit:cover;display:block;cursor:pointer;transition:transform .18s}
+    .telegram-screenshot:hover{transform:scale(1.02);border-color:#9b68ff}
+    
+    .telegram-screenshot-lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:30px;background:rgba(3,5,15,.9);backdrop-filter:blur(10px)}
+    .telegram-screenshot-lightbox.is-open{display:flex}
+    .telegram-screenshot-lightbox img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 70px #000;transition:opacity .15s}
+    .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.1);color:#fff;font-size:3rem;line-height:1;cursor:pointer;padding:10px 20px;border-radius:10px;transition:background .2s,transform .2s;user-select:none}
+    .lightbox-nav:hover{background:rgba(255,255,255,.25);transform:translateY(-50%) scale(1.1)}
+    .lightbox-prev{left:20px}
+    .lightbox-next{right:20px}
+    .lightbox-close{position:absolute;top:18px;right:24px;border:0;background:transparent;color:#fff;font-size:2.5rem;cursor:pointer;line-height:1}
+
+    @media(prefers-reduced-motion:reduce){
+      .projects-overlay,.projects-backdrop,.projects-window,.projects-sidebar,.project-detail-pane{
+        transition:none!important;transform:none!important;animation:none!important;
+      }
+    }
+
+    footer{color:var(--muted);padding:45px 0 30px;text-align:center;font-size:.9rem}
+
+    /* Mobile Optimization */
+    @media(max-width:800px){
+      .skills-grid,.info-grid,.projects{grid-template-columns:repeat(2,1fr)}
+      header{padding:40px 0 30px}
+      .meta{gap:12px;font-size:0.9rem}
+    }
+    @media(max-width:650px){
+      .container{width:min(100% - 30px,1180px)}
+      .lang-switch{top:12px;right:12px}
+      h1{font-size:clamp(2rem,8vw,3rem)}
+      .stats{grid-template-columns:1fr;gap:10px}
+      .stat{padding:16px}
+      nav{flex-direction:column;border-bottom:0;padding-bottom:10px}
+      nav a{width:100%;text-align:center;padding:12px;font-size:0.95rem}
+      
+      .projects-overlay{padding:8px}
+      .projects-window{grid-template-columns:1fr;grid-template-rows:auto 1fr;max-height:95vh;overflow:auto;border-radius:14px}
+      .projects-sidebar{padding:16px 10px 10px;border-right:0;border-bottom:1px solid rgba(126,100,255,.2)}
+      .sidebar-heading{padding-bottom:8px;font-size:0.65rem}
+      .project-list-item{display:inline-flex;width:auto;max-width:100%;margin:0 4px 5px 0;padding:9px 10px;font-size:.78rem;border-left:0;border-bottom:2px solid transparent}
+      .project-list-item.is-selected{border-left:0;border-bottom-color:#9b68ff}
+      .telegram-detail-pane{padding:20px 16px 24px;min-height:200px}
+      .project-detail-pane{padding:20px 16px 24px;min-height:200px}
+      .projects-close{top:6px;right:10px;font-size:24px}
+      .lightbox-nav{font-size:2rem;padding:5px 12px}
+      .lightbox-prev{left:10px}
+      .lightbox-next{right:10px}
+      .telegram-bot-card{padding:12px}
+      .minecraft-bundle-button{display:inline-flex;width:auto;margin:0 4px 5px 0;padding:9px 10px;font-size:.78rem;border-left:0;border-bottom:2px solid transparent}
+      .minecraft-bundle-button.is-selected{border-left:0;border-bottom-color:#9b68ff}
+      .minecraft-bundle-button small{margin-left:4px}
+    }
+    @media(max-width:480px){
+      .skills-grid,.info-grid,.projects{grid-template-columns:1fr}
+      .actions{flex-direction:column}
+      .btn{width:100%}
+      .hint{max-width:80vw}
+      .telegram-screenshot-grid{grid-template-columns:1fr}
+    }
+
+    /* ============ THEME ENGINE — unique composition per theme ============ */
+    body[data-theme="forest"] {
+      --bg:#111a14; --panel:rgba(31,47,35,.93); --border:rgba(154,177,125,.30);
+      --text:#edf2e8; --muted:#aab9a4; --purple:#a8bd7a; --blue:#bd9165;
+      --accent:#a8bd7a; --accent-2:#bd9165; --surface-2:#263b2c; --star-color:#b9ce8a;
+      background:radial-gradient(ellipse at 18% 26%,rgba(105,137,76,.20),transparent 34%),radial-gradient(ellipse at 80% 60%,rgba(126,91,55,.17),transparent 38%),var(--bg);
+    }
+    body[data-theme="ocean"] {
+      --bg:#081b27; --panel:rgba(17,43,57,.94); --border:rgba(73,179,181,.30);
+      --text:#e8f5f5; --muted:#9db9c1; --purple:#43b9b2; --blue:#5b9edb;
+      --accent:#43b9b2; --accent-2:#5b9edb; --surface-2:#173746; --star-color:#65d4cb;
+      background:radial-gradient(ellipse at 18% 26%,rgba(36,145,153,.20),transparent 34%),radial-gradient(ellipse at 80% 60%,rgba(45,105,161,.19),transparent 38%),var(--bg);
+    }
+    body[data-theme="graphite"] {
+      --bg:#111416; --panel:rgba(31,38,39,.96); --border:rgba(166,198,112,.27);
+      --text:#eff3ec; --muted:#a8b3a6; --purple:#b6d66e; --blue:#78ad83;
+      --accent:#b6d66e; --accent-2:#78ad83; --surface-2:#283331; --star-color:#c9e77c;
+      background:radial-gradient(ellipse at 18% 26%,rgba(135,171,80,.15),transparent 35%),radial-gradient(ellipse at 80% 60%,rgba(73,125,93,.13),transparent 40%),var(--bg);
+    }
+    body[data-theme="holographic"] {
+      --bg:#07111f; --panel:rgba(16,35,57,.58); --border:rgba(107,225,255,.34);
+      --text:#eafaff; --muted:#9dbdce; --purple:#7c8cff; --blue:#4de4df;
+      --accent:#5de8e2; --accent-2:#a78bfa; --surface-2:rgba(12,29,49,.92); --star-color:#71f2ff;
+      font-family:Inter,system-ui,sans-serif;
+      background:radial-gradient(ellipse at 12% 12%,rgba(41,205,231,.22),transparent 34%),radial-gradient(ellipse at 88% 40%,rgba(142,105,255,.22),transparent 38%),linear-gradient(145deg,#07111f,#0b1930 55%,#10112b);
+    }
+    body[data-theme="luxury"] {
+      --bg:#f0ece3; --panel:rgba(255,253,248,.88); --border:rgba(133,101,57,.24);
+      --text:#211d18; --muted:#776d60; --purple:#9c7541; --blue:#c2a16d;
+      --accent:#9a713d; --accent-2:#c3a16a; --surface-2:#e7dfd1; --star-color:#b28b50;
+      font-family:Georgia,"Times New Roman",serif;
+      background:radial-gradient(ellipse at 15% 8%,rgba(205,178,129,.24),transparent 35%),linear-gradient(135deg,#f4f0e8,#e9e2d5);
+    }
+
+    /* shared theme token overrides */
+    body[data-theme] .gradient {background:linear-gradient(100deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    body[data-theme] .btn, body[data-theme] nav a {background:color-mix(in srgb,var(--panel) 88%,transparent);border-color:var(--border);color:var(--text)}
+    body[data-theme] .btn.primary, body[data-theme] nav a.active, body[data-theme] .lang-btn.active,
+    body[data-theme] .project-open-btn {background:linear-gradient(110deg,var(--accent),var(--accent-2));color:#102018}
+    body[data-theme] .stat strong, body[data-theme] .category-arrow, body[data-theme] .github-link {color:var(--accent)}
+    body[data-theme] .skill-card:hover, body[data-theme] .skill-card:focus, body[data-theme] .info-card:hover,
+    body[data-theme] .project-category-card:hover, body[data-theme] .project-category-card[aria-expanded="true"] {border-color:var(--accent);box-shadow:0 12px 35px color-mix(in srgb,var(--accent) 17%,transparent)}
+    body[data-theme] .project-category-card {background:var(--panel);color:var(--text)}
+    body[data-theme] .projects-window {background:var(--panel);border-color:var(--border)}
+    body[data-theme] .projects-sidebar {background:var(--surface-2);border-color:var(--border)}
+    body[data-theme] .sidebar-heading, body[data-theme] .project-number, body[data-theme] .detail-eyebrow {color:var(--accent)}
+    body[data-theme] .project-list-item, body[data-theme] .minecraft-bundle-button {color:var(--muted)}
+    body[data-theme] .project-list-item:hover, body[data-theme] .minecraft-bundle-button:hover {background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--text)}
+    body[data-theme] .project-list-item.is-selected, body[data-theme] .minecraft-bundle-button.is-selected {background:color-mix(in srgb,var(--accent) 17%,transparent);border-left-color:var(--accent);color:var(--text)}
+    body[data-theme] .project-detail-pane p, body[data-theme] .telegram-detail-pane p {color:var(--muted)}
+    body[data-theme] .minecraft-jar-link, body[data-theme] .telegram-bot-card {background:color-mix(in srgb,var(--accent) 8%,var(--panel));border-color:var(--border);color:var(--text)}
+    body[data-theme] .minecraft-jar-link span:last-child {color:var(--accent)}
+    body[data-theme] .telegram-bot-card:hover, body[data-theme] .telegram-bot-card.is-selected {border-color:var(--accent)}
+
+    /* Theme picker */
+    .theme-picker {position:fixed;top:18px;left:20px;z-index:1200;font-family:inherit}
+    .theme-picker-toggle {display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid var(--border);border-radius:13px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 10px 30px #0003;backdrop-filter:blur(14px)}
+    .theme-picker-toggle .picker-dot {width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+    .theme-picker-menu {position:absolute;top:calc(100% + 10px);left:0;width:220px;padding:8px;border:1px solid var(--border);border-radius:16px;background:var(--panel);box-shadow:0 18px 55px #0006;backdrop-filter:blur(18px);display:grid;gap:5px}
+    .theme-picker:not([open]) .theme-picker-menu {display:none}
+    .theme-choice {display:flex;align-items:center;gap:11px;width:100%;padding:11px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);text-align:left;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+    .theme-choice:hover,.theme-choice.is-active {background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:var(--border)}
+    .theme-swatch {width:24px;height:24px;flex:0 0 24px;border-radius:8px;border:1px solid #ffffff35}
+    .forest-swatch{background:linear-gradient(135deg,#263b2c 50%,#a8bd7a 50%)}
+    .ocean-swatch{background:linear-gradient(135deg,#173746 50%,#43b9b2 50%)}
+    .graphite-swatch{background:linear-gradient(135deg,#283331 50%,#b6d66e 50%)}
+    .holo-swatch{background:linear-gradient(135deg,#173e5a 50%,#5de8e2 50%)}
+    .luxury-swatch{background:linear-gradient(135deg,#e7dfd1 50%,#9a713d 50%)}
+    .theme-choice-check{margin-left:auto;color:var(--accent);opacity:0}.theme-choice.is-active .theme-choice-check{opacity:1}
+
+    /* ============================================================
+       FOREST — editorial column: About left, Skills as side column,
+       Projects as wide rows. Nav fixed left.
+       ============================================================ */
+    body[data-theme="forest"] nav {position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:80;width:154px;display:flex;flex-direction:column;gap:7px;padding:10px;border:1px solid var(--border);border-radius:18px;background:rgba(20,32,23,.88);backdrop-filter:blur(16px);box-shadow:0 18px 50px #0005}
+    body[data-theme="forest"] nav a {justify-content:flex-start;padding:12px 13px;border-radius:10px;font-size:.84rem}
+    body[data-theme="forest"] .container {width:min(1050px,calc(100% - 260px));margin-left:205px;margin-right:55px}
+    body[data-theme="forest"] header {padding-top:72px}
+    body[data-theme="forest"] .project-category-card {min-height:112px;border-radius:8px 20px 20px 8px;border-left:5px solid var(--accent);padding:25px 28px}
+    body[data-theme="forest"] .project-category-card:nth-of-type(even) {margin-left:34px;width:calc(100% - 34px)}
+    body[data-theme="forest"] .theme-picker {left:20px;top:18px}
+
+    /* Forest composition: About full-width lead, Skills in a 2-col side strip,
+       Projects are wide horizontal rows */
+    body[data-theme="forest"] #about .info-grid {grid-template-columns:repeat(2,1fr)}
+    body[data-theme="forest"] #skills .skills-grid {grid-template-columns:repeat(2,1fr);max-width:760px}
+    body[data-theme="forest"] #skills .skill-card {text-align:left;display:flex;flex-direction:column;gap:6px}
+    body[data-theme="forest"] #skills .skill-icon {font-size:1.6rem;margin-bottom:0}
+    body[data-theme="forest"] #projects .project-category-card {margin-top:0 !important}
+    body[data-theme="forest"] #projects .project-category-card {margin-bottom:12px}
+    body[data-theme="forest"] #contacts {padding-bottom:50px}
+
+    /* ============================================================
+       OCEAN — centred floating dashboard. Nav sticky pill.
+       About in a 2-up row under hero, Skills 3×2 centred,
+       Projects 2×2 tiles. All centred.
+       ============================================================ */
+    body[data-theme="ocean"] nav {position:sticky;top:12px;z-index:90;justify-content:center;width:max-content;max-width:100%;margin:0 auto 22px;padding:8px;border:1px solid var(--border);border-radius:999px;background:rgba(8,27,39,.88);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0004}
+    body[data-theme="ocean"] nav a {border:0;border-radius:999px;padding:10px 14px;font-size:.86rem}
+    body[data-theme="ocean"] header {text-align:center;padding-top:88px}
+    body[data-theme="ocean"] header .meta, body[data-theme="ocean"] header .actions {justify-content:center}
+    body[data-theme="ocean"] .stats {max-width:760px;margin-left:auto;margin-right:auto}
+    body[data-theme="ocean"] .theme-picker {left:20px;top:18px}
+
+    /* Ocean composition */
+    body[data-theme="ocean"] #about {text-align:center}
+    body[data-theme="ocean"] #about .section-lead {max-width:760px;margin-left:auto;margin-right:auto}
+    body[data-theme="ocean"] #about .info-grid {grid-template-columns:repeat(2,1fr);max-width:820px;margin:0 auto}
+    body[data-theme="ocean"] #skills {text-align:center}
+    body[data-theme="ocean"] #skills .skills-grid {grid-template-columns:repeat(3,1fr);max-width:980px;margin:0 auto}
+    body[data-theme="ocean"] #projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+    body[data-theme="ocean"] #projects h2, body[data-theme="ocean"] #projects .section-lead {grid-column:1/-1;text-align:center}
+    body[data-theme="ocean"] #projects .project-category-card {min-height:170px;flex-direction:column;align-items:flex-start;justify-content:space-between;border-radius:24px;padding:25px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),var(--panel));margin-top:0 !important}
+    body[data-theme="ocean"] .category-arrow {align-self:flex-end;font-size:2rem}
+    body[data-theme="ocean"] #contacts {text-align:center}
+
+    /* ============================================================
+       GRAPHITE — asymmetric dashboard. Nav top-right.
+       About is a split two-column block (lead + goals),
+       Skills in a narrow right rail, Projects as offset tiles.
+       ============================================================ */
+    body[data-theme="graphite"] nav {position:fixed;right:20px;top:82px;z-index:90;width:136px;display:grid;gap:6px;padding:8px;border:1px solid var(--border);border-radius:13px;background:rgba(25,31,31,.94);backdrop-filter:blur(16px)}
+    body[data-theme="graphite"] nav a {justify-content:flex-start;padding:10px 11px;border-radius:7px;font-size:.82rem}
+    body[data-theme="graphite"] .container {width:min(1040px,calc(100% - 205px));margin-left:32px;margin-right:170px}
+    body[data-theme="graphite"] header {padding-top:100px;min-height:460px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    body[data-theme="graphite"] .stats {max-width:760px}
+    body[data-theme="graphite"] .theme-picker {left:auto;right:20px;top:18px}
+    body[data-theme="graphite"] .theme-picker-menu {left:auto;right:0}
+
+    /* Graphite composition */
+    body[data-theme="graphite"] #about {display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    body[data-theme="graphite"] #about h2,body[data-theme="graphite"] #about .section-lead {grid-column:1/-1}
+    body[data-theme="graphite"] #about .info-grid {grid-column:1/-1;grid-template-columns:repeat(2,1fr)}
+    body[data-theme="graphite"] #skills .skills-grid {grid-template-columns:repeat(2,1fr);max-width:720px}
+    body[data-theme="graphite"] #skills {display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
+    body[data-theme="graphite"] #skills h2,body[data-theme="graphite"] #skills .section-lead {grid-column:1/-1}
+    body[data-theme="graphite"] #skills .skills-grid {grid-column:1;max-width:none}
+    body[data-theme="graphite"] #skills::after {content:"";grid-column:2}
+    body[data-theme="graphite"] #projects .project-category-card {width:calc(50% - 8px);display:inline-flex;vertical-align:top;min-height:138px;margin:0 10px 14px 0 !important;border-radius:5px;padding:22px;box-shadow:7px 7px 0 color-mix(in srgb,var(--accent) 14%,transparent)}
+    body[data-theme="graphite"] #projects .project-category-card:nth-of-type(odd) {transform:translateY(18px)}
+    body[data-theme="graphite"] #projects .project-category-card:nth-of-type(even) {border-top:3px solid var(--accent)}
+
+    /* ============================================================
+       HOLOGRAPHIC — luminous glass, bottom dock.
+       Hero centred tall, Stats 3-up, Skills 2-col glass panels,
+       Projects 2-col staggered, About as two glass cards side-by-side.
+       ============================================================ */
+    body[data-theme="holographic"]::before {content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 20%,rgba(107,225,255,.035) 50%,transparent 78%);background-size:220% 100%;animation:holoSweep 12s linear infinite}
+    @keyframes holoSweep {to{background-position:-220% 0}}
+    body[data-theme="holographic"] .container {width:min(1080px,calc(100% - 56px));margin:0 auto}
+    body[data-theme="holographic"] header {text-align:center;padding:112px 0 46px;min-height:590px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    body[data-theme="holographic"] h1 {font-weight:800;letter-spacing:-.055em;text-shadow:0 0 38px rgba(93,232,226,.16)}
+    body[data-theme="holographic"] .meta,body[data-theme="holographic"] .actions {justify-content:center}
+    body[data-theme="holographic"] .btn,body[data-theme="holographic"] nav a {border-radius:999px;background:rgba(17,43,68,.48);border-color:rgba(107,225,255,.3);backdrop-filter:blur(18px);box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 28px rgba(0,0,0,.18)}
+    body[data-theme="holographic"] .btn.primary,body[data-theme="holographic"] nav a.active,body[data-theme="holographic"] .lang-btn.active,body[data-theme="holographic"] .project-open-btn {background:linear-gradient(110deg,#45d9d4,#9b83ff);color:#071522;box-shadow:0 0 28px rgba(93,232,226,.22)}
+    body[data-theme="holographic"] nav {position:fixed;left:50%;bottom:22px;top:auto;transform:translateX(-50%);z-index:90;display:flex;flex-wrap:nowrap;justify-content:center;gap:7px;padding:9px;border:1px solid rgba(107,225,255,.32);border-radius:999px;background:rgba(7,20,37,.72);backdrop-filter:blur(24px);box-shadow:0 16px 55px #0008}
+    body[data-theme="holographic"] nav a {padding:11px 16px;border:0;font-size:.84rem;white-space:nowrap}
+    body[data-theme="holographic"] .stats {width:min(820px,100%);grid-template-columns:repeat(3,1fr)}
+    body[data-theme="holographic"] .stat,body[data-theme="holographic"] .skill-card,body[data-theme="holographic"] .info-card {border-radius:22px;background:linear-gradient(145deg,rgba(36,77,103,.42),rgba(14,29,51,.56));border:1px solid rgba(111,224,255,.23);backdrop-filter:blur(20px);box-shadow:inset 0 1px rgba(255,255,255,.08),0 18px 55px rgba(0,0,0,.15)}
+    body[data-theme="holographic"] .stat strong {color:#7cf4ec}
+    body[data-theme="holographic"] .theme-picker {left:auto;right:20px;top:18px}
+    body[data-theme="holographic"] .theme-picker-menu {left:auto;right:0}
+    body[data-theme="holographic"] .lang-switch {left:20px;right:auto}
+    body[data-theme="holographic"] .projects-window {background:rgba(8,23,40,.94);border-color:rgba(93,232,226,.4);backdrop-filter:blur(25px)}
+    body[data-theme="holographic"] .projects-sidebar {background:rgba(16,43,64,.95)}
+    body[data-theme="holographic"] .project-list-item.is-selected {border-left-color:#5de8e2;background:rgba(93,232,226,.13)}
+    body[data-theme="holographic"] .telegram-bot-card,body[data-theme="holographic"] .minecraft-jar-link {border-radius:16px;background:rgba(93,232,226,.07);border-color:rgba(93,232,226,.24)}
+    body[data-theme="holographic"] footer {padding-bottom:110px}
+
+    /* Holo composition: About as two glass cards, Skills 2-col, Projects 2-col staggered */
+    body[data-theme="holographic"] #about {text-align:center}
+    body[data-theme="holographic"] #about .section-lead {max-width:720px;margin-left:auto;margin-right:auto}
+    body[data-theme="holographic"] #about .info-grid {grid-template-columns:repeat(2,1fr);max-width:860px;margin:0 auto}
+    body[data-theme="holographic"] #skills .skills-grid {grid-template-columns:repeat(2,1fr);max-width:860px;margin:0 auto}
+    body[data-theme="holographic"] #projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    body[data-theme="holographic"] #projects h2,body[data-theme="holographic"] #projects .section-lead {grid-column:1/-1;text-align:center}
+    body[data-theme="holographic"] #projects .project-category-card {min-height:210px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:28px;border-radius:26px;background:linear-gradient(145deg,rgba(54,119,145,.30),rgba(35,38,85,.32));border:1px solid rgba(108,226,255,.34);backdrop-filter:blur(22px);box-shadow:inset 0 1px rgba(255,255,255,.13),0 18px 48px #0003;margin-top:0 !important}
+    body[data-theme="holographic"] #projects .project-category-card:nth-of-type(2n) {transform:translateY(18px)}
+    body[data-theme="holographic"] .category-arrow {align-self:flex-end;font-size:2rem;color:#7cf4ec}
+    body[data-theme="holographic"] #contacts {text-align:center;padding-bottom:60px}
+
+    /* ============================================================
+       LUXURY — magazine editorial. Nav right rail.
+       About is a large left column with info cards stacked,
+       Skills is a vertical list right, Projects 2-col offset.
+       ============================================================ */
+    body[data-theme="luxury"] #stars {opacity:.12}
+    body[data-theme="luxury"] .container {width:min(1040px,calc(100% - 250px));margin-left:7%;margin-right:220px}
+    body[data-theme="luxury"] header {min-height:590px;padding:105px 0 55px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-bottom:1px solid var(--border)}
+    body[data-theme="luxury"] h1 {font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.045em;font-size:clamp(3.4rem,7vw,6.3rem);line-height:.98}
+    body[data-theme="luxury"] .gradient {background:linear-gradient(100deg,#8d6735,#c5a36d);-webkit-background-clip:text;background-clip:text;color:transparent}
+    body[data-theme="luxury"] .meta,body[data-theme="luxury"] .meta a {color:#776d60}
+    body[data-theme="luxury"] .btn,body[data-theme="luxury"] nav a {border-radius:2px;background:transparent;border-color:#b99a6b;color:#33291d;font-family:Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-size:.76rem}
+    body[data-theme="luxury"] .btn.primary,body[data-theme="luxury"] nav a.active,body[data-theme="luxury"] .lang-btn.active,body[data-theme="luxury"] .project-open-btn {background:#9a713d;color:#fffaf0;border-color:#9a713d;box-shadow:none}
+    body[data-theme="luxury"] nav {position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:90;width:164px;display:flex;flex-direction:column;gap:5px;padding:13px;border:1px solid #c9b48f;background:rgba(244,240,232,.92);box-shadow:0 18px 55px rgba(65,48,25,.12)}
+    body[data-theme="luxury"] nav a {justify-content:flex-start;border:0;border-bottom:1px solid rgba(133,101,57,.18);padding:13px 10px}
+    body[data-theme="luxury"] nav a:last-child {border-bottom:0}
+    body[data-theme="luxury"] .stats {grid-template-columns:repeat(3,1fr)}
+    body[data-theme="luxury"] .stat,body[data-theme="luxury"] .skill-card,body[data-theme="luxury"] .info-card {background:rgba(255,253,248,.72);border:1px solid #d8cbb5;border-radius:3px;box-shadow:0 8px 24px rgba(65,48,25,.045);backdrop-filter:none}
+    body[data-theme="luxury"] .stat strong {font-family:Georgia,serif;color:#9a713d;font-weight:500}
+    body[data-theme="luxury"] section {padding-top:54px}
+    body[data-theme="luxury"] section h2 {font-family:Georgia,serif;font-weight:500;font-size:2.35rem;letter-spacing:-.03em}
+    body[data-theme="luxury"] .theme-picker {left:20px;right:auto;top:auto;bottom:20px}
+    body[data-theme="luxury"] .theme-picker-toggle {border-radius:2px;background:#211d18;color:#f5efe4;border-color:#9a713d}
+    body[data-theme="luxury"] .theme-picker-menu {top:auto;bottom:calc(100% + 10px);background:#f8f4ec;border-color:#c9b48f}
+    body[data-theme="luxury"] .lang-switch {left:20px;right:auto;background:rgba(255,253,248,.9);border-radius:2px}
+    body[data-theme="luxury"] .lang-btn.active {background:#9a713d;color:#fff}
+    body[data-theme="luxury"] .projects-window {background:#f5f0e7;border-color:#c9b48f;border-radius:3px;box-shadow:0 28px 90px rgba(45,34,20,.28)}
+    body[data-theme="luxury"] .projects-sidebar {background:#e8dfd0;border-color:#c9b48f}
+    body[data-theme="luxury"] .project-list-item {color:#625747;border-radius:0}
+    body[data-theme="luxury"] .project-list-item.is-selected {background:#ded0b9;border-left-color:#9a713d;color:#211d18}
+    body[data-theme="luxury"] .project-detail-pane p,body[data-theme="luxury"] .telegram-detail-pane p {color:#6f6252}
+    body[data-theme="luxury"] .minecraft-jar-link,body[data-theme="luxury"] .telegram-bot-card {background:#eee7da;border-color:#d4c4a9;color:#33291d;border-radius:3px}
+    body[data-theme="luxury"] .project-open-btn {border-radius:2px}
+    body[data-theme="luxury"] footer {font-family:Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+
+    /* Luxury composition: About left column with stacked cards,
+       Skills as vertical list right, Projects 2-col offset */
+    body[data-theme="luxury"] #about {display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+    body[data-theme="luxury"] #about h2,body[data-theme="luxury"] #about .section-lead {grid-column:1/-1}
+    body[data-theme="luxury"] #about .info-grid {grid-column:1/-1;grid-template-columns:repeat(2,1fr)}
+    body[data-theme="luxury"] #skills {display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+    body[data-theme="luxury"] #skills h2,body[data-theme="luxury"] #skills .section-lead {grid-column:1/-1}
+    body[data-theme="luxury"] #skills .skills-grid {grid-column:2;grid-template-columns:1fr;display:flex;flex-direction:column;gap:10px}
+    body[data-theme="luxury"] #skills .skill-card {text-align:left;display:flex;align-items:center;gap:14px;min-height:0;padding:16px 18px}
+    body[data-theme="luxury"] #skills .skill-icon {font-size:1.5rem;margin:0}
+    body[data-theme="luxury"] #skills .skill-card h3 {margin:0;font-size:1rem}
+    body[data-theme="luxury"] #skills .skill-card p {font-size:.85rem}
+    body[data-theme="luxury"] #projects {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+    body[data-theme="luxury"] #projects h2,body[data-theme="luxury"] #projects .section-lead {grid-column:1/-1}
+    body[data-theme="luxury"] #projects .project-category-card {min-height:190px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:25px;background:rgba(255,253,248,.76);border:1px solid #d4c4a9;border-radius:2px;color:#211d18;box-shadow:0 12px 30px rgba(65,48,25,.055);margin-top:0 !important}
+    body[data-theme="luxury"] #projects .project-category-card:nth-of-type(2n) {margin-top:34px !important}
+    body[data-theme="luxury"] .category-copy strong {font-family:Georgia,serif;font-size:1.35rem;font-weight:500}
+    body[data-theme="luxury"] .category-arrow {align-self:flex-end;color:#9a713d;font-size:1.8rem}
+
+    /* Responsive per theme */
+    @media(max-width:900px){
+      body[data-theme="forest"] nav,body[data-theme="graphite"] nav {position:relative;inset:auto;transform:none;width:100%;display:flex;flex-direction:row;flex-wrap:wrap;margin:12px auto 18px}
+      body[data-theme="forest"] .container,body[data-theme="graphite"] .container {width:min(1180px,calc(100% - 36px));margin:0 auto}
+      body[data-theme="forest"] nav a,body[data-theme="graphite"] nav a {flex:1 1 auto;justify-content:center}
+      body[data-theme="graphite"] header {min-height:0;padding-top:54px}
+      body[data-theme="forest"] header {padding-top:38px}
+      body[data-theme="graphite"] #about,
+      body[data-theme="graphite"] #skills,
+      body[data-theme="luxury"] #about,
+      body[data-theme="luxury"] #skills {grid-template-columns:1fr}
+      body[data-theme="graphite"] #skills .skills-grid {grid-column:1}
+      body[data-theme="graphite"] #skills::after {display:none}
+      body[data-theme="luxury"] #skills .skills-grid {grid-column:1}
+      body[data-theme="luxury"] .container {width:calc(100% - 42px);margin:0 auto}
+      body[data-theme="luxury"] nav {position:relative;inset:auto;transform:none;width:100%;display:flex;flex-direction:row;flex-wrap:wrap;margin:12px auto 18px;justify-content:center}
+      body[data-theme="luxury"] nav a {flex:1 1 auto;justify-content:center;border-bottom:0}
+      body[data-theme="luxury"] header {min-height:0;padding-top:90px}
+      body[data-theme="graphite"] #projects .project-category-card {width:100%;margin:0 0 12px !important}
+      body[data-theme="forest"] #skills .skills-grid {max-width:none}
+      body[data-theme="ocean"] #skills .skills-grid,
+      body[data-theme="holographic"] #skills .skills-grid {grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:650px){
+      .theme-picker{top:10px;left:10px}body[data-theme="graphite"] .theme-picker{left:auto;right:10px}
+      .theme-picker-toggle{padding:9px 11px;font-size:.82rem}
+      .lang-switch{top:10px;right:10px}body[data-theme="graphite"] .lang-switch{right:auto;left:10px;top:58px}
+      body[data-theme="ocean"] nav{position:relative;top:auto;width:100%;border-radius:16px;flex-wrap:wrap}
+      body[data-theme="ocean"] header{padding-top:70px}
+      body[data-theme="ocean"] #projects,
+      body[data-theme="holographic"] #projects,
+      body[data-theme="luxury"] #projects {grid-template-columns:1fr}
+      body[data-theme="ocean"] #projects h2,body[data-theme="ocean"] #projects .section-lead,
+      body[data-theme="holographic"] #projects h2,body[data-theme="holographic"] #projects .section-lead,
+      body[data-theme="luxury"] #projects h2,body[data-theme="luxury"] #projects .section-lead {grid-column:auto}
+      body[data-theme="graphite"] .project-category-card{width:100%;margin:0 0 12px!important;transform:none!important}
+      body[data-theme="forest"] .project-category-card:nth-of-type(even){margin-left:0;width:100%}
+      body[data-theme="holographic"] .container {width:calc(100% - 30px)}
+      body[data-theme="holographic"] header {min-height:0;padding:100px 0 35px}
+      body[data-theme="holographic"] nav {left:10px;right:10px;bottom:10px;transform:none;width:auto;overflow-x:auto;justify-content:flex-start;border-radius:18px}
+      body[data-theme="holographic"] nav a {padding:10px 12px;font-size:.76rem}
+      body[data-theme="holographic"] #projects .project-category-card:nth-of-type(2n) {transform:none}
+      body[data-theme="holographic"] .lang-switch {left:10px;top:10px;right:auto}
+      body[data-theme="holographic"] .theme-picker {right:10px;top:10px}
+      body[data-theme="holographic"] footer {padding-bottom:100px}
+      body[data-theme="luxury"] #projects .project-category-card:nth-of-type(2n) {margin-top:0!important}
+      body[data-theme="luxury"] .theme-picker {left:10px;bottom:10px}
+      body[data-theme="luxury"] .lang-switch {left:auto;right:10px;top:10px}
+      body[data-theme="luxury"] header {padding-top:95px}
+      body[data-theme="ocean"] #skills .skills-grid,
+      body[data-theme="holographic"] #skills .skills-grid,
+      body[data-theme="graphite"] #skills .skills-grid,
+      body[data-theme="luxury"] #skills .skills-grid,
+      body[data-theme="forest"] #skills .skills-grid {grid-template-columns:1fr}
+      body[data-theme="forest"] #about .info-grid,
+      body[data-theme="ocean"] #about .info-grid,
+      body[data-theme="holographic"] #about .info-grid,
+      body[data-theme="graphite"] #about .info-grid,
+      body[data-theme="luxury"] #about .info-grid {grid-template-columns:1fr}
+      body[data-theme="luxury"] #skills .skill-card {flex-direction:column;align-items:flex-start;gap:6px}
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Шапка -->
-        <header class="header">
-            <div class="header-content">
-                <h1>Дмитрий</h1>
-                <p class="title">Full Stack Разработчик</p>
-                <div class="contact-info">
-                    <a href="https://github.com/BoSinn-Dev" target="_blank" class="contact-link">🔗 github.com/BoSinn-Dev</a>
-                </div>
-            </div>
-        </header>
-
-        <!-- Основное содержание -->
-        <main class="main-content">
-            <!-- О себе -->
-            <section class="section">
-                <h2>О себе</h2>
-                <p>Начинающий разработчик с опытом более одного года в области создания Telegram-ботов (как с использованием нейросетей, так и без них), Discord-ботов и веб-сайтов. Обладаю глубокими знаниями в архитектуре операционных систем и смежных технологиях. Специализируюсь на разработке автоматизированных решений, которые облегчают повседневные задачи. Постоянно совершенствую навыки и изучаю новые технологии в области программирования, разработки ботов и веб-приложений.</p>
-            </section>
-
-            <!-- Навыки -->
-            <section class="section">
-                <h2>Навыки</h2>
-                <div class="skills-grid">
-                    <div class="skill-card">
-                        <h3>Frontend</h3>
-                        <ul>
-                            <li>HTML5, CSS3</li>
-                        </ul>
-                    </div>
-                    <div class="skill-card">
-                        <h3>Backend</h3>
-                        <ul>
-                            <li class="skill-with-submenu">
-                                <span class="skill-name">Python</span>
-                                <div class="submenu">
-                                    <div class="submenu-section">
-                                        <h4>Libraries</h4>
-                                        <ul>
-                                            <li>telebot</li>
-                                            <li>discord.py</li>
-                                            <li>disnake</li>
-                                            <li>aiogram</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="skill-card">
-                        <h3>Инструменты</h3>
-                        <ul>
-                            <li>Git, GitHub</li>
-                            <li>VS Code</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Образование -->
-            <section class="section">
-                <h2>Образование</h2>
-                <div class="education-item">
-                    <h3>Муниципальное общеобразовательное учреждение</h3>
-                    <h3>средняя общеобразовательная школа Кыштым № 13</h3>
-                    <h3>Имени Ю.А. Гагарина</h3>
-                </div>
-            </section>
-
-            <!-- Проекты -->
-            <section class="section">
-                <h2>Проекты</h2>
-                
-                <div class="project-category">
-                    <h3 class="category-title">Telegram</h3>
-                    <div class="project-item" onclick="openGallery('agera')">
-                        <h4>Agera Console <span class="clickable-badge">Кликабельно</span></h4>
-                        <p>Многофункциональный Telegram-бот, разработанный для управления и автоматизации работы персонала крупного проекта. Включает расширенный функционал для контроля и координации команды.</p>
-                    </div>
-
-                    <div class="project-item">
-                        <h4>8В класс Bot</h4>
-                        <p>Интеллектуальный Telegram-бот, созданный для поддержки учебного процесса учеников 8 класса. Оснащён встроенной нейросетью, которая обеспечивает интерактивное обучение и оказывает помощь при выполнении учебных заданий.</p>
-                    </div>
-                </div>
-
-                <div class="project-category">
-                    <h3 class="category-title">Discord</h3>
-                    <div class="project-item" onclick="openGallery('soulblade_economy')">
-                        <h4>SoulBlade | Economy <span class="clickable-badge">Кликабельно</span></h4>
-                        <p>Специализированный Discord-бот, разработанный для управления экономической системой гильдии SoulBlade. Обеспечивает контроль и координацию всех развлекательных операций в рамках крупного проекта.</p>
-                    </div>
-
-                    <div class="project-item" onclick="openGallery('soulblade_owner')">
-                        <h4>SoulBlade Owner <span class="clickable-badge">Кликабельно</span></h4>
-                        <p>Административный Discord-бот для управления правами доступа и полномочиями должностей в гильдии SoulBlade. Обеспечивает централизованное управление ролями и разрешениями участников проекта.</p>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Модальное окно галереи -->
-        <div id="galleryModal" class="gallery-modal">
-            <div class="gallery-container">
-                <div class="gallery-header">
-                    <button class="gallery-close" onclick="closeGallery()">✕</button>
-                </div>
-                <div class="gallery-content">
-                    <button class="gallery-arrow gallery-prev" onclick="prevSlide()">❮</button>
-                    <img id="galleryImage" src="" alt="Screenshot" class="gallery-image">
-                    <button class="gallery-arrow gallery-next" onclick="nextSlide()">❯</button>
-                </div>
-                <div class="gallery-counter">
-                    <span id="slideCounter">1/1</span>
-                </div>
-                <div class="gallery-dots" id="galleryDots"></div>
-            </div>
-        </div>
-
-        <!-- Подвал -->
-        <footer class="footer">
-            <p>&copy; 2026 Все права защищены. | <a href="https://github.com/BoSinn-Dev" target="_blank" class="footer-link">GitHub</a></p>
-        </footer>
+  <!-- Theme picker -->
+  <details class="theme-picker" id="themePicker">
+    <summary class="theme-picker-toggle"><span class="picker-dot"></span><span data-lang-ru="Стиль сайта" data-lang-en="Site style">Стиль сайта</span><span aria-hidden="true">⌄</span></summary>
+    <div class="theme-picker-menu" role="group" aria-label="Выбор дизайна">
+      <button class="theme-choice" type="button" data-theme-choice="forest"><span class="theme-swatch forest-swatch"></span><span>Forest</span><span class="theme-choice-check">✓</span></button>
+      <button class="theme-choice" type="button" data-theme-choice="ocean"><span class="theme-swatch ocean-swatch"></span><span>Ocean</span><span class="theme-choice-check">✓</span></button>
+      <button class="theme-choice" type="button" data-theme-choice="graphite"><span class="theme-swatch graphite-swatch"></span><span>Graphite</span><span class="theme-choice-check">✓</span></button>
+      <button class="theme-choice" type="button" data-theme-choice="holographic"><span class="theme-swatch holo-swatch"></span><span>Holographic</span><span class="theme-choice-check">✓</span></button>
+      <button class="theme-choice" type="button" data-theme-choice="luxury"><span class="theme-swatch luxury-swatch"></span><span>Luxury</span><span class="theme-choice-check">✓</span></button>
     </div>
+  </details>
+
+  <!-- Language Switcher -->
+  <div class="lang-switch">
+    <button class="lang-btn active" data-set-lang="ru">RU</button>
+    <button class="lang-btn" data-set-lang="en">EN</button>
+  </div>
+
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <main class="container">
+    <header id="top">
+      <h1 data-lang-ru="Гаврилов Дмитрий<br><span class='gradient'>Евгеньевич</span>" data-lang-en="Dmitry<br><span class='gradient'>Gavrilov</span>">Гаврилов Дмитрий<br><span class="gradient">Евгеньевич</span></h1>
+      <div class="meta">
+        <span data-lang-ru="▦ &nbsp;Дата рождения: 14.02.2011" data-lang-en="▦ &nbsp;Date of birth: 14.02.2011">▦ &nbsp;Дата рождения: 14.02.2011</span>
+        <span aria-hidden="true">|</span>
+        <a href="https://github.com/bosinn-dev" target="_blank" rel="noopener noreferrer">◉ &nbsp;Github: bosinn-dev ↗</a>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#projects" data-lang-ru="⌘ &nbsp;Мои проекты ↗" data-lang-en="⌘ &nbsp;My Projects ↗">⌘ &nbsp;Мои проекты ↗</a>
+        <a class="btn" href="#about" data-lang-ru="♙ &nbsp;Обо мне" data-lang-en="♙ &nbsp;About me">♙ &nbsp;Обо мне</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>2</strong><span data-lang-ru="Года в сфере IT" data-lang-en="Years in IT">Года в сфере IT</span></div>
+        <div class="stat"><strong>10+</strong><span data-lang-ru="Идей для проектов" data-lang-en="Project ideas">Идей для проектов</span></div>
+      </div>
+    </header>
+
+    <nav aria-label="Навигация" id="nav-menu">
+      <a class="active" href="#about" data-lang-ru="⌂ Обо мне" data-lang-en="⌂ About me">⌂ Обо мне</a>
+      <a href="#skills" data-lang-ru="ϟ Навыки" data-lang-en="ϟ Skills">ϟ Навыки</a>
+      <a href="#projects" data-lang-ru="▣ Проекты" data-lang-en="▣ Projects">▣ Проекты</a>
+      <a href="#education" data-lang-ru="♧ Образование" data-lang-en="♧ Education">♧ Образование</a>
+      <a href="#contacts" data-lang-ru="⌑ Контакты" data-lang-en="⌑ Contacts">⌑ Контакты</a>
+    </nav>
+
+    <section id="about">
+      <h2 data-lang-ru="Обо мне<span class='gradient'>.</span>" data-lang-en="About me<span class='gradient'>.</span>">Обо мне<span class="gradient">.</span></h2>
+      <p class="section-lead" data-lang-ru="Увлекаюсь программированием и развитием в сфере информационных технологий. Уже 2 года изучаю IT, а форензикой занимаюсь 3 года. За это время получил сильные знания в цифровой криминалистике, анализе цифровых следов и исследовании компьютерных данных." data-lang-en="I am passionate about programming and development in the IT field. I have been studying IT for 2 years, and doing forensics for 3 years. During this time, I have gained strong knowledge in digital forensics, digital trace analysis, and computer data research.">Увлекаюсь программированием и развитием в сфере информационных технологий. Уже 2 года изучаю IT, а форензикой занимаюсь 3 года. За это время получил сильные знания в цифровой криминалистике, анализе цифровых следов и исследовании компьютерных данных.</p>
+      <div class="info-grid">
+        <article class="info-card" id="education">
+          <div class="emoji"></div><h3 data-lang-ru="Образование" data-lang-en="Education">Образование</h3>
+          <p data-lang-ru="МОУ СОШ № 13<br>9В класс" data-lang-en="School № 13<br>9th grade">МОУ СОШ № 13<br>9В класс</p>
+        </article>
+        <article class="info-card">
+          <div class="emoji"></div><h3 data-lang-ru="Мои цели" data-lang-en="My Goals">Мои цели</h3>
+          <p data-lang-ru="Развиваться в IT, изучать новые технологии и углублять знания в программировании и кибербезопасности." data-lang-en="To grow in IT, learn new technologies, and deepen my knowledge in programming and cybersecurity.">Развиваться в IT, изучать новые технологии и углублять знания в программировании и кибербезопасности.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 data-lang-ru="Навыки<span class='gradient'>.</span>" data-lang-en="Skills<span class='gradient'>.</span>">Навыки<span class="gradient">.</span></h2>
+      <p class="section-lead" data-lang-ru="Технологии и инструменты, с которыми я знаком. Наведи курсор на карточку, чтобы увидеть подробности." data-lang-en="Technologies and tools I am familiar with. Hover over a card to see details.">Технологии и инструменты, с которыми я знаком. Наведи курсор на карточку, чтобы увидеть подробности.</p>
+      <div class="skills-grid">
+        <article class="skill-card" tabindex="0">
+          <div class="skill-icon"></div><h3>Python</h3><p data-lang-ru="Разработка ботов и приложений" data-lang-en="Bot and app development">Разработка ботов и приложений</p>
+          <div class="hint">Telebot · discord.py · disnake · aiogram</div>
+        </article>
+        <article class="skill-card" tabindex="0">
+          <div class="skill-icon"></div><h3>HTML5, CSS3, JavaScript</h3><p data-lang-ru="Frontend-разработка и интерактивные сайты" data-lang-en="Frontend development and interactive sites">Frontend-разработка и интерактивные сайты</p>
+          <div class="hint" data-lang-ru="Адаптивная вёрстка · интерфейсы · JavaScript" data-lang-en="Responsive layout · interfaces · JavaScript">Адаптивная вёрстка · интерфейсы · JavaScript</div>
+        </article>
+        <article class="skill-card" tabindex="0">
+          <div class="skill-icon"></div><h3>PowerShell</h3><p data-lang-ru="Скрипты, автоматизация и администрирование" data-lang-en="Scripts, automation and administration">Скрипты, автоматизация и администрирование</p>
+          <div class="hint" data-lang-ru="Автоматизация задач · работа с системой" data-lang-en="Task automation · system management">Автоматизация задач · работа с системой</div>
+        </article>
+        <article class="skill-card" tabindex="0">
+          <div class="skill-icon"></div><h3 data-lang-ru="Форензика" data-lang-en="Forensics">Форензика</h3><p data-lang-ru="Основы цифровой криминалистики" data-lang-en="Basics of digital forensics">Основы цифровой криминалистики</p>
+          <div class="hint" data-lang-ru="Изучение цифровых следов, метаданных и файловых артефактов" data-lang-en="Study of digital traces, metadata and file artifacts">Изучение цифровых следов, метаданных и файловых артефактов</div>
+        </article>
+        <article class="skill-card" tabindex="0">
+          <div class="skill-icon"></div><h3>Linux</h3><p data-lang-ru="Работа с командной строкой и системой" data-lang-en="Command line and system management">Работа с командной строкой и системой</p>
+          <div class="hint" data-lang-ru="Терминал · файловая система · базовое администрирование" data-lang-en="Terminal · file system · basic administration">Терминал · файловая система · базовое администрирование</div>
+        </article>
+        <article class="skill-card" tabindex="0">
+          <div class="skill-icon"></div><h3 data-lang-ru="Другие инструменты" data-lang-en="Other tools">Другие инструменты</h3><p data-lang-ru="Git, Docker, Burp Suite и другие инструменты" data-lang-en="Git, Docker, Burp Suite and other tools">Git, Docker, Burp Suite и другие инструменты</p>
+          <div class="hint" data-lang-ru="Инструменты разработки и анализа безопасности" data-lang-en="Development and security analysis tools">Инструменты разработки и анализа безопасности</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 data-lang-ru="Мои проекты<span class='gradient'>.</span>" data-lang-en="My Projects<span class='gradient'>.</span>">Мои проекты<span class="gradient">.</span></h2>
+      <p class="section-lead" data-lang-ru="Нажми на Web-разработку, чтобы посмотреть список проектов." data-lang-en="Click on Web development to see the list of projects.">Нажми на Web-разработку, чтобы посмотреть список проектов.</p>
+      <button class="project-category-card" id="webProjectsButton" type="button">
+        <span class="category-copy">
+          <strong data-lang-ru="Web-разработка" data-lang-en="Web Development">Web-разработка</strong>
+          <span data-lang-ru="Сайты и интерфейсы с HTML, CSS и JavaScript." data-lang-en="Sites and interfaces with HTML, CSS and JavaScript.">Сайты и интерфейсы с HTML, CSS и JavaScript.</span>
+        </span>
+        <span class="category-arrow" aria-hidden="true">↗</span>
+      </button>
+
+      <button class="project-category-card" id="minecraftPluginsButton" type="button" style="margin-top:14px">
+        <span class="category-copy">
+          <strong data-lang-ru="Minecraft plugins" data-lang-en="Minecraft plugins">Minecraft plugins</strong>
+          <span data-lang-ru="Самописные плагины для серверов Minecraft." data-lang-en="Custom plugins for Minecraft servers.">Самописные плагины для серверов Minecraft.</span>
+        </span>
+        <span class="category-arrow" aria-hidden="true">↗</span>
+      </button>
+
+      <button class="project-category-card" id="telegramBotsButton" type="button" style="margin-top:14px">
+        <span class="category-copy">
+          <strong>Telegram</strong>
+          <span data-lang-ru="Telegram-боты для автоматизации и поддержки." data-lang-en="Telegram bots for automation and support.">Telegram-боты для автоматизации и поддержки.</span>
+        </span>
+        <span class="category-arrow" aria-hidden="true">↗</span>
+      </button>
+
+      <button class="project-category-card" id="discordBotsButton" type="button" style="margin-top:14px">
+        <span class="category-copy">
+          <strong>Discord</strong>
+          <span data-lang-ru="Discord-боты для управления проектами." data-lang-en="Discord bots for project management.">Discord-боты для управления проектами.</span>
+        </span>
+        <span class="category-arrow" aria-hidden="true">↗</span>
+      </button>
+    </section>
+
+    <!-- Modals -->
+    <div class="projects-overlay" id="projectsOverlay" aria-hidden="true">
+      <div class="projects-backdrop" data-close-projects></div>
+      <div class="projects-window" role="dialog" aria-modal="true" aria-labelledby="projectsWindowTitle">
+        <button class="projects-close" type="button" aria-label="Закрыть" data-close-projects>×</button>
+        <div class="projects-sidebar">
+          <div class="sidebar-heading" data-lang-ru="ПРОЕКТЫ" data-lang-en="PROJECTS">ПРОЕКТЫ</div>
+          <button class="project-list-item is-selected" type="button" data-project="linux">
+            <span class="project-number">01</span><span data-lang-ru="Мануал форензики OC LINUX" data-lang-en="Linux OS Forensics Manual">Мануал форензики OC LINUX</span>
+          </button>
+          <button class="project-list-item" type="button" data-project="agera">
+            <span class="project-number">02</span><span data-lang-ru="Мануал форензики AGERAPVP" data-lang-en="AGERAPVP Forensics Manual">Мануал форензики AGERAPVP</span>
+          </button>
+          <button class="project-list-item" type="button" data-project="ssdownload">
+            <span class="project-number">03</span><span>SSDOWNLOAD</span>
+          </button>
+        </div>
+        <div class="project-detail-pane">
+          <div class="detail-eyebrow" data-lang-ru="WEB / PROJECTS" data-lang-en="WEB / PROJECTS">WEB / PROJECTS</div>
+          <h2 id="projectsWindowTitle" data-lang-ru="Мануал форензики OC LINUX" data-lang-en="Linux OS Forensics Manual">Мануал форензики OC LINUX</h2>
+          <p id="projectsWindowDescription" data-lang-ru="Учебно-справочное пособие по операционной системе Linux и сопутствующему программному обеспечению." data-lang-en="Educational and reference manual on the Linux operating system and related software.">Учебно-справочное пособие по операционной системе Linux и сопутствующему программному обеспечению.</p>
+          <a class="project-open-btn" id="projectsWindowOpen" href="projects/linux/index.html" target="_blank" rel="noopener" data-lang-ru="Открыть проект ↗" data-lang-en="Open project ↗">Открыть проект <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-overlay" id="minecraftOverlay" aria-hidden="true">
+      <div class="projects-backdrop" data-close-minecraft></div>
+      <div class="projects-window" role="dialog" aria-modal="true" aria-labelledby="minecraftWindowTitle">
+        <button class="projects-close" type="button" aria-label="Закрыть" data-close-minecraft>×</button>
+        <div class="projects-sidebar">
+          <div class="sidebar-heading" data-lang-ru="СБОРКИ MINECRAFT" data-lang-en="MINECRAFT BUILDS">СБОРКИ MINECRAFT</div>
+          <div id="minecraftBundleList"></div>
+        </div>
+        <div class="project-detail-pane" id="minecraftDetailPane">
+          <div class="detail-eyebrow" data-lang-ru="MINECRAFT / PLUGINS" data-lang-en="MINECRAFT / PLUGINS">MINECRAFT / PLUGINS</div>
+          <h2 id="minecraftWindowTitle">SoulBlade ffa</h2>
+          <p id="minecraftWindowDescription" data-lang-ru="Плагины сборки сервера." data-lang-en="Server build plugins.">Плагины сборки сервера.</p>
+          <div class="minecraft-jar-list" id="minecraftJarList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-overlay" id="telegramOverlay" aria-hidden="true">
+      <div class="projects-backdrop" data-close-telegram></div>
+      <div class="projects-window" role="dialog" aria-modal="true" aria-labelledby="telegramWindowTitle">
+        <button class="projects-close" type="button" aria-label="Закрыть" data-close-telegram>×</button>
+        <div class="projects-sidebar">
+          <div class="sidebar-heading" data-lang-ru="TELEGRAM БОТЫ" data-lang-en="TELEGRAM BOTS">TELEGRAM БОТЫ</div>
+          <div id="telegramBotList"></div>
+        </div>
+        <div class="telegram-detail-pane" id="telegramDetailPane">
+          <div class="detail-eyebrow" data-lang-ru="TELEGRAM / BOTS" data-lang-en="TELEGRAM / BOTS">TELEGRAM / BOTS</div>
+          <h2 id="telegramWindowTitle">Agera Console</h2>
+          <p id="telegramWindowDescription" data-lang-ru="Многофункциональный Telegram-бот, разработанный для управления и автоматизации работы персонала крупного проекта." data-lang-en="A multifunctional Telegram bot designed to manage and automate the work of staff on a large project.">Многофункциональный Telegram-бот, разработанный для управления и автоматизации работы персонала крупного проекта.</p>
+          <div class="telegram-screenshot-grid" id="telegramScreenshotGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-overlay" id="discordOverlay" aria-hidden="true">
+      <div class="projects-backdrop" data-close-discord></div>
+      <div class="projects-window" role="dialog" aria-modal="true" aria-labelledby="discordWindowTitle">
+        <button class="projects-close" type="button" aria-label="Закрыть" data-close-discord>×</button>
+        <div class="projects-sidebar">
+          <div class="sidebar-heading" data-lang-ru="DISCORD БОТЫ" data-lang-en="DISCORD BOTS">DISCORD БОТЫ</div>
+          <div id="discordBotList"></div>
+        </div>
+        <div class="telegram-detail-pane" id="discordDetailPane">
+          <div class="detail-eyebrow" data-lang-ru="DISCORD / BOTS" data-lang-en="DISCORD / BOTS">DISCORD / BOTS</div>
+          <h2 id="discordWindowTitle">SoulBlade | Economy</h2>
+          <p id="discordWindowDescription" data-lang-ru="Специализированный Discord-бот, разработанный для управления экономической системой . Обеспечивает контроль и координацию всех развлекательных операций." data-lang-en="A specialized Discord bot designed to manage the economic system. Provides control and coordination of all entertainment operations.">Специализированный Discord-бот, разработанный для управления экономической системой . Обеспечивает контроль и координацию всех развлекательных операций.</p>
+          <div class="telegram-screenshot-grid" id="discordScreenshotGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="telegram-screenshot-lightbox" id="telegramScreenshotLightbox">
+      <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Предыдущее фото">‹</button>
+      <img src="" alt="Screenshot" id="lightboxImage">
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Следующее фото">›</button>
+    </div>
+
+    <section id="contacts">
+      <h2 data-lang-ru="Контакты<span class='gradient'>.</span>" data-lang-en="Contacts<span class='gradient'>.</span>">Контакты<span class="gradient">.</span></h2>
+      <p class="section-lead" data-lang-ru="Связаться со мной и посмотреть мои работы можно на GitHub:" data-lang-en="You can contact me and see my work on GitHub:">Связаться со мной и посмотреть мои работы можно на GitHub:</p>
+      <p><a class="github-link" href="https://github.com/bosinn-dev" target="_blank" rel="noopener noreferrer">github.com/bosinn-dev ↗</a></p>
+    </section>
+    <footer data-lang-ru="© 2026 Гаврилов Дмитрий Евгеньевич" data-lang-en="© 2026 Dmitry Gavrilov">© 2026 Гаврилов Дмитрий Евгеньевич</footer>
+  </main>
+
+  <script>
+    // Language Switcher Logic
+    const langBtns = document.querySelectorAll('.lang-btn');
+    const translatableElements = document.querySelectorAll('[data-lang-ru]');
+    
+    function setLanguage(lang) {
+      translatableElements.forEach(el => {
+        const text = el.getAttribute(`data-lang-${lang}`);
+        if (text) {
+          if (el.tagName === 'A' && el.id === 'projectsWindowOpen') {
+            el.innerHTML = text; // For link with icon inside
+          } else {
+            el.innerHTML = text;
+          }
+        }
+      });
+      
+      // Update active button
+      langBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setLang === lang);
+      });
+      
+      // Update document lang
+      document.documentElement.lang = lang;
+      if (typeof updateThemeStatus === 'function') updateThemeStatus();
+    }
+
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.setLang;
+        setLanguage(lang);
+        // Re-render dynamic content to update languages in modals if open
+        if (typeof currentDiscordBot !== 'undefined' && currentDiscordBot) showDiscordBot(currentDiscordBot);
+        if (typeof currentTelegramBot !== 'undefined' && currentTelegramBot) showTelegramBot(currentTelegramBot);
+      });
+    });
+
+    // Theme Engine: independent layouts, palette and persistence
+    const themeNames = { forest: 'Forest', ocean: 'Ocean', graphite: 'Graphite', holographic: 'Holographic', luxury: 'Luxury' };
+    const themeButtons = document.querySelectorAll('[data-theme-choice]');
+    const themePicker = document.getElementById('themePicker');
+    let currentTheme = 'forest';
+
+    function setTheme(theme, save = true) {
+      if (!Object.prototype.hasOwnProperty.call(themeNames, theme)) theme = 'forest';
+      currentTheme = theme;
+      document.body.dataset.theme = theme;
+      themeButtons.forEach(button => {
+        const active = button.dataset.themeChoice === theme;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      if (save) {
+        try { localStorage.setItem('portfolio-theme', theme); } catch (error) { /* storage may be unavailable */ }
+      }
+    }
+    themeButtons.forEach(button => button.addEventListener('click', () => {
+      setTheme(button.dataset.themeChoice);
+      if (themePicker) themePicker.open = false;
+    }));
+    document.addEventListener('click', event => {
+      if (themePicker && themePicker.open && !themePicker.contains(event.target)) themePicker.open = false;
+    });
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      setTheme(savedTheme || 'forest', false);
+    } catch (error) { setTheme('forest', false); }
+
+    // Stars Canvas
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let points = [];
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      points = Array.from({length: Math.max(28, Math.floor(innerWidth / 30))}, () => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+        vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+        r: Math.random() * 1.7 + .7
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > innerWidth) p.vx *= -1;
+        if (p.y < 0 || p.y > innerHeight) p.vy *= -1;
+        for (let j = i + 1; j < points.length; j++) {
+          const q = points[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy);
+          if (d < 145) {
+            const starColor = getComputedStyle(document.body).getPropertyValue('--star-color').trim() || '#9b70ff';
+            ctx.strokeStyle = starColor.startsWith('#') ? `${starColor}${Math.round(.22 * (1 - d / 145) * 255).toString(16).padStart(2, '0')}` : `rgba(155,112,255,${.22 * (1 - d / 145)})`;
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--star-color').trim() || '#9b70ff'; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 9;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', resize);
+    resize(); draw();
+
+    // Web Projects Logic
+    const projectsOverlay = document.getElementById('projectsOverlay');
+    const openProjectsButton = document.getElementById('webProjectsButton');
+    const projectItems = document.querySelectorAll('.project-list-item');
+    
+    // Project details translation map
+    const projectDetails = {
+      linux: {
+        title: { ru: 'Мануал форензики OC LINUX', en: 'Linux OS Forensics Manual' },
+        description: { 
+          ru: 'Учебно-справочное пособие по операционной системе Linux и сопутствующему программному обеспечению.', 
+          en: 'Educational and reference manual on the Linux operating system and related software.' 
+        },
+        href: 'projects/linux/index.html'
+      },
+      agera: {
+        title: { ru: 'Мануал форензики «AGERAPVP»', en: '«AGERAPVP» Forensics Manual' },
+        description: { 
+          ru: 'Практическое руководство по проверкам на читы в AGERAPVP: пошаговые сценарии проверки игрока, анализ подозрительной активности, работа с логами и скриншотами, критерии доказательства и регламент вынесения решений. Включает элементы цифровой форензики клиента.', 
+          en: 'A practical guide to cheat checks in AGERAPVP: step-by-step player verification scenarios, suspicious activity analysis, working with logs and screenshots, evidence criteria, and decision-making regulations. Includes elements of client digital forensics.' 
+        },
+        href: 'projects/agera/index.html'
+      },
+      ssdownload: {
+        title: { ru: 'SSDOWNLOAD', en: 'SSDOWNLOAD' },
+        description: { 
+          ru: 'Внутренний репозиторий программного обеспечения. Содержит программы для поиска запрещённых модификаций и утилиты для Windows: анализ памяти и файлов, сверка контрольных сумм, обработка журналов, фиксация результатов.', 
+          en: 'Internal software repository. Contains programs for finding forbidden modifications and Windows utilities: memory and file analysis, checksum verification, log processing, and result recording.' 
+        },
+        href: 'projects/ssdownload/index.html'
+      }
+    };
+    
+    function showProject(key) {
+      const project = projectDetails[key];
+      if (!project) return;
+      const lang = document.documentElement.lang;
+      document.getElementById('projectsWindowTitle').textContent = project.title[lang];
+      document.getElementById('projectsWindowDescription').textContent = project.description[lang];
+      document.getElementById('projectsWindowOpen').href = project.href;
+      projectItems.forEach(item => item.classList.toggle('is-selected', item.dataset.project === key));
+    }
+    function openProjectOverlay() {
+      projectsOverlay.classList.add('is-open');
+      projectsOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      showProject('linux');
+    }
+    function closeProjectOverlay() {
+      projectsOverlay.classList.remove('is-open');
+      projectsOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    openProjectsButton.addEventListener('click', openProjectOverlay);
+    projectItems.forEach(item => item.addEventListener('click', () => showProject(item.dataset.project)));
+    projectsOverlay.querySelectorAll('[data-close-projects]').forEach(el => el.addEventListener('click', closeProjectOverlay));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeProjectOverlay();
+    });
+
+    // Minecraft Logic
+    const minecraftOverlay = document.getElementById('minecraftOverlay');
+    const minecraftButton = document.getElementById('minecraftPluginsButton');
+    const minecraftBundles = {"SoulBlade ffa": ["core-1.0.0.jar", "FFAsystem-1.0-SNAPSHOT.jar", "morecommands-1.0.0.jar", "screenshare-1.0.0.jar", "staffsystem-1.0.0.jar", "TopPrefixExpansion-1.0.0.jar"], "ssclub ffa": ["AdvancedHelp.jar", "AdvancedUtils-1.0.0.jar", "CustomCommands-1.4.jar", "FFAsystem-1.0-SNAPSHOT.jar", "HelpMessages-1.0-SNAPSHOT.jar", "KillStreakSystem.jar", "SetSpawnSystem-1.0.0.jar", "SSclubCommandmessages-1.0.jar", "StaffSystem.jar"]};
+    const minecraftBundleList = document.getElementById('minecraftBundleList');
+    const minecraftJarList = document.getElementById('minecraftJarList');
+    const minecraftTitle = document.getElementById('minecraftWindowTitle');
+    const minecraftDescription = document.getElementById('minecraftWindowDescription');
+
+    Object.entries(minecraftBundles).forEach(([bundle, files], index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'minecraft-bundle-button' + (index === 0 ? ' is-selected' : '');
+      button.dataset.bundle = bundle;
+      button.innerHTML = `<span>${String(index + 1).padStart(2, '0')}</span><span>${bundle}</span><small>${files.length} JAR</small>`;
+      button.addEventListener('click', () => showMinecraftBundle(bundle));
+      minecraftBundleList.appendChild(button);
+    });
+
+    function showMinecraftBundle(bundle) {
+      const files = minecraftBundles[bundle] || [];
+      const lang = document.documentElement.lang;
+      minecraftTitle.textContent = bundle;
+      minecraftDescription.textContent = lang === 'ru' 
+        ? `В сборке ${bundle} находится ${files.length} ${files.length === 1 ? 'плагин' : 'плагинов'}. Нажми на файл, чтобы скачать его.`
+        : `The ${bundle} build contains ${files.length} ${files.length === 1 ? 'plugin' : 'plugins'}. Click on a file to download it.`;
+      
+      minecraftJarList.replaceChildren();
+      files.forEach(filename => {
+        const link = document.createElement('a');
+        link.className = 'minecraft-jar-link';
+        link.href = `projects/minecraft-plugins/${encodeURIComponent(bundle)}/${encodeURIComponent(filename)}`;
+        link.setAttribute('download', filename);
+        const name = document.createElement('span');
+        name.textContent = filename;
+        const action = document.createElement('span');
+        action.textContent = lang === 'ru' ? 'Скачать ↓' : 'Download ↓';
+        link.append(name, action);
+        minecraftJarList.appendChild(link);
+      });
+      minecraftBundleList.querySelectorAll('.minecraft-bundle-button').forEach(button => {
+        button.classList.toggle('is-selected', button.dataset.bundle === bundle);
+      });
+    }
+
+    function openMinecraftOverlay() {
+      minecraftOverlay.classList.add('is-open');
+      minecraftOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      showMinecraftBundle(Object.keys(minecraftBundles)[0]);
+    }
+    function closeMinecraftOverlay() {
+      minecraftOverlay.classList.remove('is-open');
+      minecraftOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    minecraftButton.addEventListener('click', openMinecraftOverlay);
+    minecraftOverlay.querySelectorAll('[data-close-minecraft]').forEach(el => el.addEventListener('click', closeMinecraftOverlay));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMinecraftOverlay();
+    });
+
+    // Telegram Logic
+    const telegramOverlay = document.getElementById('telegramOverlay');
+    const telegramButton = document.getElementById('telegramBotsButton');
+    const telegramBotList = document.getElementById('telegramBotList');
+    const telegramTitle = document.getElementById('telegramWindowTitle');
+    const telegramDescription = document.getElementById('telegramWindowDescription');
+    const telegramScreenshotGrid = document.getElementById('telegramScreenshotGrid');
+    const telegramLightbox = document.getElementById('telegramScreenshotLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxPrev = telegramLightbox.querySelector('.lightbox-prev');
+    const lightboxNext = telegramLightbox.querySelector('.lightbox-next');
+
+    const telegramBots = {
+      ageraConsole: {
+        name: 'Agera Console',
+        description: { 
+          ru: 'Многофункциональный Telegram-бот, разработанный для управления и автоматизации работы персонала крупного проекта.', 
+          en: 'A multifunctional Telegram bot designed to manage and automate the work of staff on a large project.' 
+        },
+        screenshots: [
+          'projects/telegram/agera1.jpg',
+          'projects/telegram/agera2.jpg',
+          'projects/telegram/agera3.jpg'
+        ]
+      },
+      ninthB: {
+        name: '9В Bot',
+        description: { 
+          ru: 'Telegram-бот, созданный для поддержки учебного процесса. Оснащён встроенной нейросетью, которая обеспечивает интерактивное обучение и оказывает помощь при выполнении учебных заданий.', 
+          en: 'A Telegram bot created to support the educational process. It is equipped with a built-in neural network that provides interactive learning and assistance with academic assignments.' 
+        },
+        screenshots: []
+      }
+    };
+
+    let currentScreenshots = [];
+    let currentImageIndex = 0;
+    let currentTelegramBot = null; // For language refresh
+
+    Object.entries(telegramBots).forEach(([key, bot], index) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'project-list-item' + (index === 0 ? ' is-selected' : '');
+      btn.dataset.bot = key;
+      btn.innerHTML = `<span class="project-number">${String(index + 1).padStart(2, '0')}</span><span>${bot.name}</span>`;
+      btn.addEventListener('click', () => showTelegramBot(key));
+      telegramBotList.appendChild(btn);
+    });
+
+    function showTelegramBot(botKey) {
+      currentTelegramBot = botKey;
+      const bot = telegramBots[botKey];
+      if (!bot) return;
+      const lang = document.documentElement.lang;
+      telegramTitle.textContent = bot.name;
+      telegramDescription.textContent = bot.description[lang];
+      
+      currentScreenshots = bot.screenshots;
+
+      telegramScreenshotGrid.innerHTML = '';
+      bot.screenshots.forEach((src, idx) => {
+        const img = document.createElement('img');
+        img.className = 'telegram-screenshot';
+        img.src = src;
+        img.alt = `Screenshot of ${bot.name}`;
+        img.addEventListener('click', () => openLightbox(idx));
+        telegramScreenshotGrid.appendChild(img);
+      });
+
+      telegramBotList.querySelectorAll('.project-list-item').forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.bot === botKey);
+      });
+    }
+
+    function openLightbox(index) {
+      if (!currentScreenshots.length) return;
+      currentImageIndex = index;
+      updateLightboxImage();
+      telegramLightbox.classList.add('is-open');
+    }
+
+    function updateLightboxImage() {
+      lightboxImage.src = currentScreenshots[currentImageIndex];
+      lightboxImage.alt = `Screenshot ${currentImageIndex + 1} of ${currentScreenshots.length}`;
+      
+      if (currentScreenshots.length <= 1) {
+        lightboxPrev.style.display = 'none';
+        lightboxNext.style.display = 'none';
+      } else {
+        lightboxPrev.style.display = 'block';
+        lightboxNext.style.display = 'block';
+      }
+    }
+
+    function showPrevImage() {
+      if (!currentScreenshots.length) return;
+      currentImageIndex = (currentImageIndex - 1 + currentScreenshots.length) % currentScreenshots.length;
+      updateLightboxImage();
+    }
+
+    function showNextImage() {
+      if (!currentScreenshots.length) return;
+      currentImageIndex = (currentImageIndex + 1) % currentScreenshots.length;
+      updateLightboxImage();
+    }
+
+    lightboxPrev.addEventListener('click', showPrevImage);
+    lightboxNext.addEventListener('click', showNextImage);
+
+    function openTelegramOverlay() {
+      telegramOverlay.classList.add('is-open');
+      telegramOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const firstKey = Object.keys(telegramBots)[0];
+      showTelegramBot(firstKey);
+    }
+
+    function closeTelegramOverlay() {
+      telegramOverlay.classList.remove('is-open');
+      telegramOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    telegramButton.addEventListener('click', openTelegramOverlay);
+    telegramOverlay.querySelectorAll('[data-close-telegram]').forEach(el => el.addEventListener('click', closeTelegramOverlay));
+
+    telegramLightbox.querySelector('.lightbox-close').addEventListener('click', () => {
+      telegramLightbox.classList.remove('is-open');
+    });
+    telegramLightbox.addEventListener('click', (e) => {
+      if (e.target === telegramLightbox) {
+        telegramLightbox.classList.remove('is-open');
+      }
+    });
+    
+    // Discord Logic
+    const discordOverlay = document.getElementById('discordOverlay');
+    const discordButton = document.getElementById('discordBotsButton');
+    const discordBotList = document.getElementById('discordBotList');
+    const discordTitle = document.getElementById('discordWindowTitle');
+    const discordDescription = document.getElementById('discordWindowDescription');
+    const discordScreenshotGrid = document.getElementById('discordScreenshotGrid');
+
+    const discordBots = {
+      soulbladeEconomy: {
+        name: 'SoulBlade | Economy',
+        description: { 
+          ru: 'Специализированный Discord-бот, разработанный для управления экономической системой . Обеспечивает контроль и координацию всех развлекательных операций.', 
+          en: 'A specialized Discord bot designed to manage the economic system. Provides control and coordination of all entertainment operations.' 
+        },
+        screenshots: [
+          'projects/SoulBladeEconomy/soulblade-economy-1.jpg',
+          'projects/SoulBladeEconomy/soulblade-economy-2.jpg'
+        ]
+      },
+      soulbladeOwner: {
+        name: 'SoulBlade Owner',
+        description: { 
+          ru: 'Административный Discord-бот для управления правами доступа и полномочиями должностей в гильдии SoulBlade. Обеспечивает централизованное управление ролями и разрешениями участников проекта.', 
+          en: 'Administrative Discord bot for managing access rights and position powers in the SoulBlade guild. Provides centralized management of roles and permissions of project participants.' 
+        },
+        screenshots: [
+          'projects/SoulBladeOwner/soulblade-owner-2.jpg'
+        ]
+      },
+      ssclub: {
+        name: 'ssclub',
+        description: { 
+          ru: 'Бот для подачи и обработки заявок на вступление в команду проекта. Удобная система анкетирования, рассмотрения заявок и взаимодействия с администрацией.', 
+          en: 'Bot for submitting and processing applications to join the project team. Convenient system for questionnaires, application review, and interaction with the administration.' 
+        },
+        screenshots: [
+          'projects/ssclub/ssclub.jpg'
+        ]
+      },
+      discordConsole: {
+        name: 'Discord Console WelWorld',
+        description: { 
+          ru: 'Discord-интеграция для Minecraft-сервера с системой удалённого управления. Обеспечивает передачу команд из Discord в консоль сервера, выполнение игровых действий и взаимодействие между платформами.', 
+          en: 'Discord integration for a Minecraft server with a remote management system. Provides command transfer from Discord to the server console, execution of in-game actions, and cross-platform interaction.' 
+        },
+        screenshots: [
+          'projects/discord/1.jpg'
+        ]
+      }
+    };
+
+    let currentDiscordBot = null; // For language refresh
+
+    Object.entries(discordBots).forEach(([key, bot], index) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'project-list-item' + (index === 0 ? ' is-selected' : '');
+      btn.dataset.bot = key;
+      btn.innerHTML = `<span class="project-number">${String(index + 1).padStart(2, '0')}</span><span>${bot.name}</span>`;
+      btn.addEventListener('click', () => showDiscordBot(key));
+      discordBotList.appendChild(btn);
+    });
+
+    function showDiscordBot(botKey) {
+      currentDiscordBot = botKey;
+      const bot = discordBots[botKey];
+      if (!bot) return;
+      const lang = document.documentElement.lang;
+      discordTitle.textContent = bot.name;
+      discordDescription.textContent = bot.description[lang];
+      
+      currentScreenshots = bot.screenshots;
+
+      discordScreenshotGrid.innerHTML = '';
+      bot.screenshots.forEach((src, idx) => {
+        const img = document.createElement('img');
+        img.className = 'telegram-screenshot';
+        img.src = src;
+        img.alt = `Screenshot of ${bot.name}`;
+        img.addEventListener('click', () => openLightbox(idx));
+        discordScreenshotGrid.appendChild(img);
+      });
+
+      discordBotList.querySelectorAll('.project-list-item').forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.bot === botKey);
+      });
+    }
+
+    function openDiscordOverlay() {
+      discordOverlay.classList.add('is-open');
+      discordOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const firstKey = Object.keys(discordBots)[0];
+      showDiscordBot(firstKey);
+    }
+
+    function closeDiscordOverlay() {
+      discordOverlay.classList.remove('is-open');
+      discordOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    discordButton.addEventListener('click', openDiscordOverlay);
+    discordOverlay.querySelectorAll('[data-close-discord]').forEach(el => el.addEventListener('click', closeDiscordOverlay));
+    
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (telegramLightbox.classList.contains('is-open')) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          showPrevImage();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          showNextImage();
+        } else if (e.key === 'Escape') {
+          telegramLightbox.classList.remove('is-open');
+        }
+      } else if (e.key === 'Escape') {
+        closeTelegramOverlay();
+        closeDiscordOverlay();
+        closeProjectOverlay();
+        closeMinecraftOverlay();
+      }
+    });
+
+    // Nav highlighting
+    const links = document.querySelectorAll('nav a');
+    const sections = [...links].map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, {rootMargin: '-25% 0px -65% 0px'});
+    sections.forEach(section => observer.observe(section));
+  </script>
 </body>
 </html>
