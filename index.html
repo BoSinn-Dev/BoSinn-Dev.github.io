@@ -8,7 +8,6 @@
     :root {
       --bg:#080a18; --panel:rgba(19,23,49,.88); --border:rgba(111,91,255,.30);
       --text:#f1f0ff; --muted:#9ba2c4; --purple:#9560ff; --blue:#367dff;
-      /* ВОЗВРАЩАЕМ БАЗОВЫЕ ПЕРЕМЕННЫЕ */
       --accent:#9560ff; --accent-2:#367dff; --surface-2:#131731; --star-color:#9b70ff;
     }
     *{box-sizing:border-box}
@@ -22,7 +21,6 @@
     #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
     .container{width:min(1180px,calc(100% - 48px));margin:auto}
     
-    /* Language Switcher */
     .lang-switch {
       position: fixed;
       top: 20px;
@@ -210,7 +208,6 @@
 
     footer{color:var(--muted);padding:45px 0 30px;text-align:center;font-size:.9rem}
 
-    /* Mobile Optimization */
     @media(max-width:800px){
       .skills-grid,.info-grid,.projects{grid-template-columns:repeat(2,1fr)}
       header{padding:40px 0 30px}
@@ -250,7 +247,6 @@
       .telegram-screenshot-grid{grid-template-columns:1fr}
     }
 
-    /* ============ THEME ENGINE — unique composition per theme ============ */
     body[data-theme="forest"] {
       --bg:#111a14; --panel:rgba(31,47,35,.93); --border:rgba(154,177,125,.30);
       --text:#edf2e8; --muted:#aab9a4; --purple:#a8bd7a; --blue:#bd9165;
@@ -284,7 +280,6 @@
       background:radial-gradient(ellipse at 15% 8%,rgba(205,178,129,.24),transparent 35%),linear-gradient(135deg,#f4f0e8,#e9e2d5);
     }
 
-    /* shared theme token overrides */
     body[data-theme] .gradient {background:linear-gradient(100deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
     body[data-theme] .btn, body[data-theme] nav a {background:color-mix(in srgb,var(--panel) 88%,transparent);border-color:var(--border);color:var(--text)}
     body[data-theme] .btn.primary, body[data-theme] nav a.active, body[data-theme] .lang-btn.active,
@@ -304,7 +299,6 @@
     body[data-theme] .minecraft-jar-link span:last-child {color:var(--accent)}
     body[data-theme] .telegram-bot-card:hover, body[data-theme] .telegram-bot-card.is-selected {border-color:var(--accent)}
 
-    /* Theme picker */
     .theme-picker {position:fixed;top:18px;left:20px;z-index:1200;font-family:inherit}
     .theme-picker-toggle {display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid var(--border);border-radius:13px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 10px 30px #0003;backdrop-filter:blur(14px)}
     .theme-picker-toggle .picker-dot {width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
@@ -320,10 +314,6 @@
     .luxury-swatch{background:linear-gradient(135deg,#e7dfd1 50%,#9a713d 50%)}
     .theme-choice-check{margin-left:auto;color:var(--accent);opacity:0}.theme-choice.is-active .theme-choice-check{opacity:1}
 
-    /* ============================================================
-       FOREST — editorial column: About left, Skills as side column,
-       Projects as wide rows. Nav fixed left.
-       ============================================================ */
     body[data-theme="forest"] nav {position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:80;width:154px;display:flex;flex-direction:column;gap:7px;padding:10px;border:1px solid var(--border);border-radius:18px;background:rgba(20,32,23,.88);backdrop-filter:blur(16px);box-shadow:0 18px 50px #0005}
     body[data-theme="forest"] nav a {justify-content:flex-start;padding:12px 13px;border-radius:10px;font-size:.84rem}
     body[data-theme="forest"] .container {width:min(1050px,calc(100% - 260px));margin-left:205px;margin-right:55px}
@@ -332,8 +322,6 @@
     body[data-theme="forest"] .project-category-card:nth-of-type(even) {margin-left:34px;width:calc(100% - 34px)}
     body[data-theme="forest"] .theme-picker {left:20px;top:18px}
 
-    /* Forest composition: About full-width lead, Skills in a 2-col side strip,
-       Projects are wide horizontal rows */
     body[data-theme="forest"] #about .info-grid {grid-template-columns:repeat(2,1fr)}
     body[data-theme="forest"] #skills .skills-grid {grid-template-columns:repeat(2,1fr);max-width:760px}
     body[data-theme="forest"] #skills .skill-card {text-align:left;display:flex;flex-direction:column;gap:6px}
@@ -342,11 +330,6 @@
     body[data-theme="forest"] #projects .project-category-card {margin-bottom:12px}
     body[data-theme="forest"] #contacts {padding-bottom:50px}
 
-    /* ============================================================
-       OCEAN — centred floating dashboard. Nav sticky pill.
-       About in a 2-up row under hero, Skills 3×2 centred,
-       Projects 2×2 tiles. All centred.
-       ============================================================ */
     body[data-theme="ocean"] nav {position:sticky;top:12px;z-index:90;justify-content:center;width:max-content;max-width:100%;margin:0 auto 22px;padding:8px;border:1px solid var(--border);border-radius:999px;background:rgba(8,27,39,.88);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0004}
     body[data-theme="ocean"] nav a {border:0;border-radius:999px;padding:10px 14px;font-size:.86rem}
     body[data-theme="ocean"] header {text-align:center;padding-top:88px}
@@ -354,7 +337,6 @@
     body[data-theme="ocean"] .stats {max-width:760px;margin-left:auto;margin-right:auto}
     body[data-theme="ocean"] .theme-picker {left:20px;top:18px}
 
-    /* Ocean composition */
     body[data-theme="ocean"] #about {text-align:center}
     body[data-theme="ocean"] #about .section-lead {max-width:760px;margin-left:auto;margin-right:auto}
     body[data-theme="ocean"] #about .info-grid {grid-template-columns:repeat(2,1fr);max-width:820px;margin:0 auto}
@@ -366,11 +348,6 @@
     body[data-theme="ocean"] .category-arrow {align-self:flex-end;font-size:2rem}
     body[data-theme="ocean"] #contacts {text-align:center}
 
-    /* ============================================================
-       GRAPHITE — asymmetric dashboard. Nav top-right.
-       About is a split two-column block (lead + goals),
-       Skills in a narrow right rail, Projects as offset tiles.
-       ============================================================ */
     body[data-theme="graphite"] nav {position:fixed;right:20px;top:82px;z-index:90;width:136px;display:grid;gap:6px;padding:8px;border:1px solid var(--border);border-radius:13px;background:rgba(25,31,31,.94);backdrop-filter:blur(16px)}
     body[data-theme="graphite"] nav a {justify-content:flex-start;padding:10px 11px;border-radius:7px;font-size:.82rem}
     body[data-theme="graphite"] .container {width:min(1040px,calc(100% - 205px));margin-left:32px;margin-right:170px}
@@ -379,7 +356,6 @@
     body[data-theme="graphite"] .theme-picker {left:auto;right:20px;top:18px}
     body[data-theme="graphite"] .theme-picker-menu {left:auto;right:0}
 
-    /* Graphite composition */
     body[data-theme="graphite"] #about {display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
     body[data-theme="graphite"] #about h2,body[data-theme="graphite"] #about .section-lead {grid-column:1/-1}
     body[data-theme="graphite"] #about .info-grid {grid-column:1/-1;grid-template-columns:repeat(2,1fr)}
@@ -392,11 +368,6 @@
     body[data-theme="graphite"] #projects .project-category-card:nth-of-type(odd) {transform:translateY(18px)}
     body[data-theme="graphite"] #projects .project-category-card:nth-of-type(even) {border-top:3px solid var(--accent)}
 
-    /* ============================================================
-       HOLOGRAPHIC — luminous glass, bottom dock.
-       Hero centred tall, Stats 3-up, Skills 2-col glass panels,
-       Projects 2-col staggered, About as two glass cards side-by-side.
-       ============================================================ */
     body[data-theme="holographic"]::before {content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 20%,rgba(107,225,255,.035) 50%,transparent 78%);background-size:220% 100%;animation:holoSweep 12s linear infinite}
     @keyframes holoSweep {to{background-position:-220% 0}}
     body[data-theme="holographic"] .container {width:min(1080px,calc(100% - 56px));margin:0 auto}
@@ -419,7 +390,6 @@
     body[data-theme="holographic"] .telegram-bot-card,body[data-theme="holographic"] .minecraft-jar-link {border-radius:16px;background:rgba(93,232,226,.07);border-color:rgba(93,232,226,.24)}
     body[data-theme="holographic"] footer {padding-bottom:110px}
 
-    /* Holo composition: About as two glass cards, Skills 2-col, Projects 2-col staggered */
     body[data-theme="holographic"] #about {text-align:center}
     body[data-theme="holographic"] #about .section-lead {max-width:720px;margin-left:auto;margin-right:auto}
     body[data-theme="holographic"] #about .info-grid {grid-template-columns:repeat(2,1fr);max-width:860px;margin:0 auto}
@@ -431,11 +401,6 @@
     body[data-theme="holographic"] .category-arrow {align-self:flex-end;font-size:2rem;color:#7cf4ec}
     body[data-theme="holographic"] #contacts {text-align:center;padding-bottom:60px}
 
-    /* ============================================================
-       LUXURY — magazine editorial. Nav right rail.
-       About is a large left column with info cards stacked,
-       Skills is a vertical list right, Projects 2-col offset.
-       ============================================================ */
     body[data-theme="luxury"] #stars {opacity:.12}
     body[data-theme="luxury"] .container {width:min(1040px,calc(100% - 250px));margin-left:7%;margin-right:220px}
     body[data-theme="luxury"] header {min-height:590px;padding:105px 0 55px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-bottom:1px solid var(--border)}
@@ -466,8 +431,6 @@
     body[data-theme="luxury"] .project-open-btn {border-radius:2px}
     body[data-theme="luxury"] footer {font-family:Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
 
-    /* Luxury composition: About left column with stacked cards,
-       Skills as vertical list right, Projects 2-col offset */
     body[data-theme="luxury"] #about {display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
     body[data-theme="luxury"] #about h2,body[data-theme="luxury"] #about .section-lead {grid-column:1/-1}
     body[data-theme="luxury"] #about .info-grid {grid-column:1/-1;grid-template-columns:repeat(2,1fr)}
@@ -485,7 +448,6 @@
     body[data-theme="luxury"] .category-copy strong {font-family:Georgia,serif;font-size:1.35rem;font-weight:500}
     body[data-theme="luxury"] .category-arrow {align-self:flex-end;color:#9a713d;font-size:1.8rem}
 
-    /* Responsive per theme */
     @media(max-width:900px){
       body[data-theme="forest"] nav,body[data-theme="graphite"] nav {position:relative;inset:auto;transform:none;width:100%;display:flex;flex-direction:row;flex-wrap:wrap;margin:12px auto 18px}
       body[data-theme="forest"] .container,body[data-theme="graphite"] .container {width:min(1180px,calc(100% - 36px));margin:0 auto}
@@ -549,7 +511,6 @@
   </style>
 </head>
 <body>
-  <!-- Theme picker -->
   <details class="theme-picker" id="themePicker">
     <summary class="theme-picker-toggle"><span class="picker-dot"></span><span data-lang-ru="Стиль сайта" data-lang-en="Site style">Стиль сайта</span><span aria-hidden="true">⌄</span></summary>
     <div class="theme-picker-menu" role="group" aria-label="Выбор дизайна">
@@ -561,7 +522,6 @@
     </div>
   </details>
 
-  <!-- Language Switcher -->
   <div class="lang-switch">
     <button class="lang-btn active" data-set-lang="ru">RU</button>
     <button class="lang-btn" data-set-lang="en">EN</button>
@@ -676,7 +636,6 @@
       </button>
     </section>
 
-    <!-- Modals -->
     <div class="projects-overlay" id="projectsOverlay" aria-hidden="true">
       <div class="projects-backdrop" data-close-projects></div>
       <div class="projects-window" role="dialog" aria-modal="true" aria-labelledby="projectsWindowTitle">
@@ -769,7 +728,6 @@
   </main>
 
   <script>
-    // Language Switcher Logic
     const langBtns = document.querySelectorAll('.lang-btn');
     const translatableElements = document.querySelectorAll('[data-lang-ru]');
     
@@ -778,19 +736,17 @@
         const text = el.getAttribute(`data-lang-${lang}`);
         if (text) {
           if (el.tagName === 'A' && el.id === 'projectsWindowOpen') {
-            el.innerHTML = text; // For link with icon inside
+            el.innerHTML = text; 
           } else {
             el.innerHTML = text;
           }
         }
       });
       
-      // Update active button
       langBtns.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.setLang === lang);
       });
       
-      // Update document lang
       document.documentElement.lang = lang;
       if (typeof updateThemeStatus === 'function') updateThemeStatus();
     }
@@ -799,13 +755,11 @@
       btn.addEventListener('click', () => {
         const lang = btn.dataset.setLang;
         setLanguage(lang);
-        // Re-render dynamic content to update languages in modals if open
         if (typeof currentDiscordBot !== 'undefined' && currentDiscordBot) showDiscordBot(currentDiscordBot);
         if (typeof currentTelegramBot !== 'undefined' && currentTelegramBot) showTelegramBot(currentTelegramBot);
       });
     });
 
-    // Theme Engine: independent layouts, palette and persistence
     const themeNames = { forest: 'Forest', ocean: 'Ocean', graphite: 'Graphite', holographic: 'Holographic', luxury: 'Luxury' };
     const themeButtons = document.querySelectorAll('[data-theme-choice]');
     const themePicker = document.getElementById('themePicker');
@@ -821,7 +775,7 @@
         button.setAttribute('aria-pressed', String(active));
       });
       if (save) {
-        try { localStorage.setItem('portfolio-theme', theme); } catch (error) { /* storage may be unavailable */ }
+        try { localStorage.setItem('portfolio-theme', theme); } catch (error) {  }
       }
     }
     themeButtons.forEach(button => button.addEventListener('click', () => {
@@ -836,7 +790,6 @@
       setTheme(savedTheme || 'forest', false);
     } catch (error) { setTheme('forest', false); }
 
-    // Stars Canvas
     const canvas = document.getElementById('stars');
     const ctx = canvas.getContext('2d');
     let points = [];
@@ -877,12 +830,10 @@
     window.addEventListener('resize', resize);
     resize(); draw();
 
-    // Web Projects Logic
     const projectsOverlay = document.getElementById('projectsOverlay');
     const openProjectsButton = document.getElementById('webProjectsButton');
     const projectItems = document.querySelectorAll('.project-list-item');
     
-    // Project details translation map
     const projectDetails = {
       linux: {
         title: { ru: 'Мануал форензики OC LINUX', en: 'Linux OS Forensics Manual' },
@@ -937,7 +888,6 @@
       if (event.key === 'Escape') closeProjectOverlay();
     });
 
-    // Minecraft Logic
     const minecraftOverlay = document.getElementById('minecraftOverlay');
     const minecraftButton = document.getElementById('minecraftPluginsButton');
     const minecraftBundles = {"SoulBlade ffa": ["core-1.0.0.jar", "FFAsystem-1.0-SNAPSHOT.jar", "morecommands-1.0.0.jar", "screenshare-1.0.0.jar", "staffsystem-1.0.0.jar", "TopPrefixExpansion-1.0.0.jar"], "ssclub ffa": ["AdvancedHelp.jar", "AdvancedUtils-1.0.0.jar", "CustomCommands-1.4.jar", "FFAsystem-1.0-SNAPSHOT.jar", "HelpMessages-1.0-SNAPSHOT.jar", "KillStreakSystem.jar", "SetSpawnSystem-1.0.0.jar", "SSclubCommandmessages-1.0.jar", "StaffSystem.jar"]};
@@ -999,7 +949,6 @@
       if (event.key === 'Escape') closeMinecraftOverlay();
     });
 
-    // Telegram Logic
     const telegramOverlay = document.getElementById('telegramOverlay');
     const telegramButton = document.getElementById('telegramBotsButton');
     const telegramBotList = document.getElementById('telegramBotList');
@@ -1036,7 +985,7 @@
 
     let currentScreenshots = [];
     let currentImageIndex = 0;
-    let currentTelegramBot = null; // For language refresh
+    let currentTelegramBot = null;
 
     Object.entries(telegramBots).forEach(([key, bot], index) => {
       const btn = document.createElement('button');
@@ -1134,7 +1083,6 @@
       }
     });
     
-    // Discord Logic
     const discordOverlay = document.getElementById('discordOverlay');
     const discordButton = document.getElementById('discordBotsButton');
     const discordBotList = document.getElementById('discordBotList');
@@ -1186,7 +1134,7 @@
       }
     };
 
-    let currentDiscordBot = null; // For language refresh
+    let currentDiscordBot = null; 
 
     Object.entries(discordBots).forEach(([key, bot], index) => {
       const btn = document.createElement('button');
@@ -1240,7 +1188,6 @@
     discordButton.addEventListener('click', openDiscordOverlay);
     discordOverlay.querySelectorAll('[data-close-discord]').forEach(el => el.addEventListener('click', closeDiscordOverlay));
     
-    // Keyboard Navigation
     document.addEventListener('keydown', (e) => {
       if (telegramLightbox.classList.contains('is-open')) {
         if (e.key === 'ArrowLeft') {
@@ -1260,7 +1207,6 @@
       }
     });
 
-    // Nav highlighting
     const links = document.querySelectorAll('nav a');
     const sections = [...links].map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
     const observer = new IntersectionObserver(entries => {
